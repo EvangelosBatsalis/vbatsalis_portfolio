@@ -20,6 +20,26 @@ const nextConfig: NextConfig = {
     ],
   },
   output: "standalone",
+  // Study pages are public but kept out of search results.
+  async headers() {
+    return [
+      {
+        source: "/msc/:file+",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
+  },
+  // The Z42 exercise links back to an older file name.
+  async redirects() {
+    return [
+      {
+        source: "/msc/kryptografia_mathima_sos_exetaseon_v2.html",
+        destination:
+          "/msc/kryptografia_mathima_sos_exetaseon_dialexeis_1-7.html",
+        permanent: false,
+      },
+    ];
+  },
   transpilePackages: ["motion"],
   webpack: (config, { dev }) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.

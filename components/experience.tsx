@@ -1,7 +1,9 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Briefcase, GraduationCap } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Briefcase, GraduationCap } from "lucide-react";
+import { mscCourses } from "@/lib/msc-courses";
 
 export function Experience() {
   return (
@@ -65,6 +67,35 @@ export function Experience() {
           </div>
 
           <div className="relative pl-8 border-l border-white/10 space-y-10">
+            <div className="relative">
+              <div className="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-[#050505] border-2 border-yellow-500" />
+              <h3 className="text-xl font-bold text-gray-200">
+                <Link
+                  href="/msc"
+                  className="hover:text-yellow-400 transition-colors"
+                >
+                  Master&apos;s Degree (MSc)
+                </Link>
+              </h3>
+              <p className="text-gray-400 mt-2">
+                University of the Aegean, Information &amp; Communication
+                Systems Engineering (In Progress)
+              </p>
+              <ul className="mt-4 space-y-2">
+                {mscCourses.map((course) => (
+                  <li key={course.id}>
+                    <Link
+                      href={`/msc#${course.id}`}
+                      className="group flex items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-gray-300 hover:border-yellow-500/50 hover:text-yellow-400 transition-colors"
+                    >
+                      <span lang="el">{course.title}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0 text-yellow-500" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             <div className="relative">
               <div className="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-[#050505] border-2 border-yellow-500" />
               <h3 className="text-xl font-bold text-gray-200">
