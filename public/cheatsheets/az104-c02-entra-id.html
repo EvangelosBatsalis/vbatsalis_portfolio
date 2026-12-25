@@ -194,13 +194,13 @@ hr{border:none;border-top:1px solid var(--border);margin:34px 0}
       <tbody>
         <tr><td>Protocol</td><td>OAuth2, OpenID Connect, SAML, WS-Fed</td><td>Kerberos, NTLM, LDAP</td></tr>
         <tr><td>Structure</td><td>Flat — users, groups, tenants</td><td>Hierarchical — OUs, forests, domains</td></tr>
-        <tr><td>Join type</td><td>Azure AD Join, Hybrid Join, Registration</td><td>Domain Join (scl.local κλπ)</td></tr>
+        <tr><td>Join type</td><td>Azure AD Join, Hybrid Join, Registration</td><td>Domain Join (fabrikam.local κλπ)</td></tr>
         <tr><td>Group Policy</td><td>❌ (χρησιμοποιείς Intune MDM/MAM)</td><td>✅ GPO full support</td></tr>
         <tr><td>Authentication</td><td>Cloud-native, MFA, Conditional Access</td><td>On-premises only (χωρίς ADFS/PTA)</td></tr>
         <tr><td>Billing</td><td>Free / P1 / P2 per user/month</td><td>Included σε Windows Server license</td></tr>
       </tbody>
     </table>
-    <div class="alert info"><span class="ai">ℹ️</span><div class="ab"><strong>Για Septona:</strong> Έχεις on-prem AD (scl.local domain) synced με Azure via <strong>Entra Connect (Azure AD Connect)</strong>. Αυτό λέγεται <strong>Hybrid Identity</strong> — users υπάρχουν on-prem και sync-άρονται στο cloud. Passwords managed on-prem, group policies από AD DS, αλλά cloud apps authenticating μέσω Entra ID.</div></div>
+    <div class="alert info"><span class="ai">ℹ️</span><div class="ab"><strong>Για Fabrikam:</strong> Έχεις on-prem AD (fabrikam.local domain) synced με Azure via <strong>Entra Connect (Azure AD Connect)</strong>. Αυτό λέγεται <strong>Hybrid Identity</strong> — users υπάρχουν on-prem και sync-άρονται στο cloud. Passwords managed on-prem, group policies από AD DS, αλλά cloud apps authenticating μέσω Entra ID.</div></div>
     <h3>Entra ID Concepts</h3>
     <ul>
       <li><strong>Tenant:</strong> Dedicated instance του Entra ID για ένα organization. Κάθε tenant έχει δικό του domain (*.onmicrosoft.com) ή custom domain.</li>
@@ -298,14 +298,14 @@ az rest <span class="param">--method get --url</span> <span class="str">"https:/
       <li>Κάθε tenant έχει το δικό του <strong>Tenant ID</strong> (GUID)</li>
       <li>Ο ίδιος user account μπορεί να έχει access σε πολλαπλά tenants ως <strong>Guest</strong></li>
     </ul>
-    <div class="alert info"><span class="ai">ℹ️</span><div class="ab"><strong>Septona Multi-Tenant:</strong> GR tenant (septona.gr) και BG tenant (septona.bg) είναι δύο ξεχωριστοί Entra ID tenants. Για cross-tenant access, χρησιμοποιείς B2B (external users) ή Azure Lighthouse (service provider scenarios).</div></div>
+    <div class="alert info"><span class="ai">ℹ️</span><div class="ab"><strong>Fabrikam Multi-Tenant:</strong> GR tenant (fabrikam.example) και BG tenant (bg.fabrikam.example) είναι δύο ξεχωριστοί Entra ID tenants. Για cross-tenant access, χρησιμοποιείς B2B (external users) ή Azure Lighthouse (service provider scenarios).</div></div>
     <h3>Custom Domains</h3>
-    <p>Κάθε tenant έρχεται με <code>company.onmicrosoft.com</code>. Μπορείς να προσθέσεις custom domain (π.χ. <code>septona.gr</code>):</p>
+    <p>Κάθε tenant έρχεται με <code>company.onmicrosoft.com</code>. Μπορείς να προσθέσεις custom domain (π.χ. <code>fabrikam.example</code>):</p>
     <ol>
       <li>Entra ID → Custom domain names → Add custom domain</li>
       <li>Azure σου δίνει TXT record να βάλεις στο DNS</li>
       <li>Verify → domain γίνεται "Verified"</li>
-      <li>Τώρα users μπορούν να έχουν UPN <code>user@septona.gr</code></li>
+      <li>Τώρα users μπορούν να έχουν UPN <code>user@fabrikam.example</code></li>
     </ol>
   </section>
 
@@ -319,9 +319,9 @@ az rest <span class="param">--method get --url</span> <span class="str">"https:/
     <table class="tbl">
       <thead><tr><th>Type</th><th>Source</th><th>Managed</th><th>UPN Example</th></tr></thead>
       <tbody>
-        <tr><td>Cloud User <span class="badge bg">Cloud-only</span></td><td>Δημιουργείται απευθείας στο Entra ID</td><td>Entra ID portal / PowerShell / CLI</td><td>john@septona.gr</td></tr>
-        <tr><td>Synced User <span class="badge bp">Hybrid</span></td><td>On-premises AD, synced via Entra Connect</td><td>On-prem AD (changes sync-άρονται)</td><td>john@septona.gr (same)</td></tr>
-        <tr><td>Guest User (B2B) <span class="badge by">External</span></td><td>External organization / personal email</td><td>Invited user manages own password</td><td>john_contoso.com#EXT#@septona.gr</td></tr>
+        <tr><td>Cloud User <span class="badge bg">Cloud-only</span></td><td>Δημιουργείται απευθείας στο Entra ID</td><td>Entra ID portal / PowerShell / CLI</td><td>john@fabrikam.example</td></tr>
+        <tr><td>Synced User <span class="badge bp">Hybrid</span></td><td>On-premises AD, synced via Entra Connect</td><td>On-prem AD (changes sync-άρονται)</td><td>john@fabrikam.example (same)</td></tr>
+        <tr><td>Guest User (B2B) <span class="badge by">External</span></td><td>External organization / personal email</td><td>Invited user manages own password</td><td>john_contoso.com#EXT#@fabrikam.example</td></tr>
       </tbody>
     </table>
     <div class="alert exam"><span class="ai">🎯</span><div class="ab"><strong>Synced Users:</strong> Δεν μπορείς να αλλάξεις password ή certain attributes για synced users απευθείας στο Entra ID portal — εμφανίζεται greyed out. Πρέπει να αλλάξεις on-premises στο AD, και η αλλαγή sync-άρεται μέσω Entra Connect (default: κάθε 30 λεπτά).</div></div>
@@ -338,28 +338,28 @@ az rest <span class="param">--method get --url</span> <span class="str">"https:/
     <pre><code><span class="cmt"># Create cloud user</span>
 az ad user create \
   <span class="param">--display-name</span> <span class="str">"Kostas Papadopoulos"</span> \
-  <span class="param">--user-principal-name</span> <span class="str">"kpapadopoulos@septona.gr"</span> \
+  <span class="param">--user-principal-name</span> <span class="str">"kpapadopoulos@fabrikam.example"</span> \
   <span class="param">--password</span> <span class="str">"TempPass#2026!"</span> \
   <span class="param">--force-change-password-next-sign-in</span> <span class="str">true</span>
 
 <span class="cmt"># Get user info</span>
-az ad user show <span class="param">--id</span> <span class="str">"kpapadopoulos@septona.gr"</span>
+az ad user show <span class="param">--id</span> <span class="str">"kpapadopoulos@fabrikam.example"</span>
 
 <span class="cmt"># Update user (e.g. job title)</span>
 az ad user update \
-  <span class="param">--id</span> <span class="str">"kpapadopoulos@septona.gr"</span> \
+  <span class="param">--id</span> <span class="str">"kpapadopoulos@fabrikam.example"</span> \
   <span class="param">--job-title</span> <span class="str">"IT Support Specialist"</span>
 
 <span class="cmt"># Disable user account</span>
 az ad user update \
-  <span class="param">--id</span> <span class="str">"kpapadopoulos@septona.gr"</span> \
+  <span class="param">--id</span> <span class="str">"kpapadopoulos@fabrikam.example"</span> \
   <span class="param">--account-enabled</span> <span class="str">false</span></code></pre>
     <div class="scen">
-      <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">New Employee Onboarding — Septona</span></div>
+      <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">New Employee Onboarding — Fabrikam</span></div>
       <div class="sc-body">
-        <p><strong>Κατάσταση:</strong> Νέος υπάλληλος ξεκινά στο BG site (Sofia). Χρειάζεται M365 account, access σε SharePoint, Microsoft Teams, και VPN για Azure resources.</p>
+        <p><strong>Κατάσταση:</strong> Νέος υπάλληλος ξεκινά στο BG site. Χρειάζεται M365 account, access σε SharePoint, Microsoft Teams, και VPN για Azure resources.</p>
         <ol class="steps">
-          <li>Δημιουργία user στο Entra ID: <code>employee@septona.bg</code>, Usage Location: BG</li>
+          <li>Δημιουργία user στο Entra ID: <code>employee@bg.fabrikam.example</code>, Usage Location: BG</li>
           <li>Assign license: Microsoft 365 Business Premium (includes Teams, Exchange, Entra P1)</li>
           <li>Add σε groups: <code>GRP-AllEmployees</code>, <code>GRP-BG-Office</code></li>
           <li>Assign Azure RBAC role αν χρειάζεται Azure portal access (Ch03)</li>
@@ -442,7 +442,7 @@ az ad group create \
     </table>
     <div class="alert warn"><span class="ai">⚠️</span><div class="ab"><strong>Usage Location:</strong> Πριν assign license, ο user <strong>πρέπει</strong> να έχει Usage Location set. Αν δεν έχει, το license assignment αποτυγχάνει. Αυτό είναι πολύ συχνό πρόβλημα στο onboarding.</div></div>
     <pre><code><span class="cmt"># PowerShell — Assign M365 Business Premium license σε user</span>
-<span class="kw">$user</span> = <span class="cmd">Get-AzureADUser</span> <span class="param">-ObjectId</span> <span class="str">"user@septona.gr"</span>
+<span class="kw">$user</span> = <span class="cmd">Get-AzureADUser</span> <span class="param">-ObjectId</span> <span class="str">"user@fabrikam.example"</span>
 
 <span class="cmt"># Set usage location πρώτα</span>
 <span class="cmd">Set-AzureADUser</span> <span class="param">-ObjectId</span> <span class="kw">$user</span>.ObjectId <span class="param">-UsageLocation</span> <span class="str">"GR"</span>
@@ -460,13 +460,13 @@ az ad group create \
     <div class="box hl">
       <div class="box-t">Administrative Units — Use Case</div>
       <p style="font-family:var(--mono);font-size:12.5px;line-height:2;color:var(--text2);margin:0">
-        Tenant (septona.gr)<br>
+        Tenant (fabrikam.example)<br>
         &nbsp;&nbsp;├── AU: <span style="color:#a5b4fc">Greece-Office</span><br>
         &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;├── Users: GR employees<br>
-        &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;└── Admin: <span style="color:#86efac">help_gr@septona.gr</span> (User Administrator — scoped)<br>
+        &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;└── Admin: <span style="color:#86efac">help_gr@fabrikam.example</span> (User Administrator — scoped)<br>
         &nbsp;&nbsp;└── AU: <span style="color:#a5b4fc">Bulgaria-Office</span><br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Users: BG employees<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Admin: <span style="color:#86efac">help_bg@septona.gr</span> (User Administrator — scoped)
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Admin: <span style="color:#86efac">help_bg@fabrikam.example</span> (User Administrator — scoped)
       </p>
     </div>
     <ul>
@@ -491,7 +491,7 @@ az ad group create \
         <tr><td>Hybrid Azure AD Joined</td><td>Windows 10/11</td><td>Corporate (domain-joined)</td><td>Optional</td><td>Existing on-prem domain joined devices</td></tr>
       </tbody>
     </table>
-    <div class="alert info"><span class="ai">ℹ️</span><div class="ab"><strong>Septona context:</strong> Τα workstations στο scl.local domain είναι <strong>Hybrid Azure AD Joined</strong> — domain joined on-prem ΚΑΙ registered στο Entra ID. Αυτό επιτρέπει SSO σε M365 apps χωρίς re-login και Conditional Access να αναγνωρίζει τα devices ως "compliant".</div></div>
+    <div class="alert info"><span class="ai">ℹ️</span><div class="ab"><strong>Fabrikam context:</strong> Τα workstations στο fabrikam.local domain είναι <strong>Hybrid Azure AD Joined</strong> — domain joined on-prem ΚΑΙ registered στο Entra ID. Αυτό επιτρέπει SSO σε M365 apps χωρίς re-login και Conditional Access να αναγνωρίζει τα devices ως "compliant".</div></div>
   </section>
 
   <hr>
@@ -533,9 +533,9 @@ az ad group create \
     <p>Το <strong>Azure AD B2B</strong> (Business-to-Business) επιτρέπει σε external users να κάνουν access σε resources του tenant σου χρησιμοποιώντας τα δικά τους credentials.</p>
     <h3>B2B Invitation Flow</h3>
     <ol class="steps">
-      <li>Admin στο Septona tenant invites <code>partner@externalcompany.com</code></li>
+      <li>Admin στο Fabrikam tenant invites <code>partner@externalcompany.com</code></li>
       <li>External user λαμβάνει email invitation</li>
-      <li>User κάνει accept — δημιουργείται Guest object στο Septona tenant</li>
+      <li>User κάνει accept — δημιουργείται Guest object στο Fabrikam tenant</li>
       <li>Guest user μπορεί να access Azure resources (βάσει RBAC) ή M365 apps (βάσει licenses)</li>
       <li>User authenticates με <em>δικά του credentials</em> (external IdP ή Microsoft account)</li>
     </ol>
@@ -550,7 +550,7 @@ az ad group create \
     </table>
     <pre><code><span class="cmt"># Invite external user</span>
 az ad invitation create \
-  <span class="param">--invited-user-email-address</span> <span class="str">"partner@cosmoprof.com"</span> \
+  <span class="param">--invited-user-email-address</span> <span class="str">"partner@tradeshow.example"</span> \
   <span class="param">--invite-redirect-url</span> <span class="str">"https://myapps.microsoft.com"</span> \
   <span class="param">--send-invitation-message</span> <span class="str">true</span></code></pre>
   </section>
@@ -574,7 +574,7 @@ az ad invitation create \
     </table>
     <div class="alert exam"><span class="ai">🎯</span><div class="ab"><strong>SSPR &amp; Password Writeback:</strong> Αν έχεις hybrid users (synced από on-prem AD), και user κάνει SSPR στο cloud, το νέο password πρέπει να γραφεί πίσω στο on-prem AD. Αυτό λέγεται <strong>Password Writeback</strong> και απαιτεί <strong>Entra ID P1</strong>. Χωρίς writeback, synced users δεν μπορούν να χρησιμοποιήσουν SSPR.</div></div>
     <div class="scen">
-      <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">SSPR Rollout — Septona MFA Project</span></div>
+      <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">SSPR Rollout — Fabrikam MFA Project</span></div>
       <div class="sc-body">
         <p><strong>Κατάσταση:</strong> Πρόβλημα: Helpdesk δέχεται 15–20 password reset requests/εβδομάδα. Θέλουμε να μειώσουμε αυτό στο μηδέν. Έχουμε M365 Business Premium (Entra P1).</p>
         <ol class="steps">

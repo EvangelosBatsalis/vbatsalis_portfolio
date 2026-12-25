@@ -69,10 +69,10 @@
   <pre><code><span class="cmt"># Create VM με CLI</span>
 az vm create \
   --resource-group RG-Servers-GR \
-  --name SRV-APP-GR-01 \
+  --name VM-APP-GR-01 \
   --image Win2022Datacenter \
   --size Standard_D4s_v5 \
-  --admin-username septonaadmin \
+  --admin-username fabrikamadmin \
   --vnet-name VNet-Production-GR \
   --subnet Subnet-Servers \
   --zone 1 \
@@ -81,7 +81,7 @@ az vm create \
 <span class="cmt"># Custom Script Extension — run PS after deploy</span>
 az vm extension set \
   --resource-group RG-Servers-GR \
-  --vm-name SRV-APP-GR-01 \
+  --vm-name VM-APP-GR-01 \
   --name CustomScriptExtension \
   --publisher Microsoft.Compute \
   --settings '{"commandToExecute":"powershell Install-WindowsFeature -Name Web-Server"}'</code></pre>
@@ -133,7 +133,7 @@ az security jit-policy create \
   --resource-group RG-Servers-GR \
   --location westeurope \
   --name JIT-Policy \
-  --virtual-machines '[{"id":"/subscriptions/.../VMs/SRV-APP-GR-01","ports":[{"number":3389,"protocol":"TCP","allowedSourceAddressPrefix":"MyIP","maxRequestAccessDuration":"PT3H"}]}]'</code></pre>
+  --virtual-machines '[{"id":"/subscriptions/.../VMs/VM-APP-GR-01","ports":[{"number":3389,"protocol":"TCP","allowedSourceAddressPrefix":"MyIP","maxRequestAccessDuration":"PT3H"}]}]'</code></pre>
 </section><hr>
 
 <section class="section" id="s5">
@@ -151,7 +151,7 @@ az security jit-policy create \
     • Cannot change availability option after VM creation — must recreate.
   </div></div>
   <pre><code><span class="cmt"># Create VM in Availability Zone 1</span>
-az vm create --zone 1 --name SRV-WEB-01 ...
+az vm create --zone 1 --name VM-WEB-01 ...
 
 <span class="cmt"># Create Availability Set</span>
 az vm availability-set create \
@@ -174,7 +174,7 @@ az vm availability-set create \
   <pre><code><span class="cmt"># Attach new managed data disk</span>
 az vm disk attach \
   --resource-group RG-Servers-GR \
-  --vm-name SRV-APP-GR-01 \
+  --vm-name VM-APP-GR-01 \
   --name DataDisk-SQL-01 \
   --size-gb 512 \
   --sku Premium_LRS \
@@ -225,14 +225,14 @@ az vm disk attach \
   <pre><code><span class="cmt"># Enable ADE on existing VM</span>
 az vm encryption enable \
   --resource-group RG-Servers-GR \
-  --name SRV-APP-GR-01 \
-  --disk-encryption-keyvault KeyVault-Septona-GR \
+  --name VM-APP-GR-01 \
+  --disk-encryption-keyvault KeyVault-Fabrikam-GR \
   --volume-type All
 
 <span class="cmt"># Check encryption status</span>
 az vm encryption show \
   --resource-group RG-Servers-GR \
-  --name SRV-APP-GR-01</code></pre>
+  --name VM-APP-GR-01</code></pre>
 </section><hr>
 
 <section class="section" id="s9">

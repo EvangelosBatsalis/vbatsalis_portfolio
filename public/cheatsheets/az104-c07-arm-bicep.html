@@ -127,7 +127,7 @@ hr{border:none;border-top:1px solid var(--border);margin:32px 0}
   <span class="str">"parameters"</span>: {
     <span class="str">"vmName"</span>: {
       <span class="str">"type"</span>: <span class="str">"string"</span>,
-      <span class="str">"defaultValue"</span>: <span class="str">"SRV-APP-GR-01"</span>,
+      <span class="str">"defaultValue"</span>: <span class="str">"VM-APP-GR-01"</span>,
       <span class="str">"minLength"</span>: <span class="val">1</span>,
       <span class="str">"maxLength"</span>: <span class="val">15</span>,
       <span class="str">"metadata"</span>: { <span class="str">"description"</span>: <span class="str">"Name of the virtual machine"</span> }
@@ -169,10 +169,10 @@ hr{border:none;border-top:1px solid var(--border);margin:32px 0}
 <section class="section" id="s3">
   <div class="sh"><div class="si">🚀</div><div><div class="sn">Lessons 97–98 · 12.3</div><h2>Deploy ARM Templates</h2></div></div>
   <pre><code><span class="cmt"># Deploy via Azure CLI</span>
-az deployment group create   --resource-group RG-Servers-GR   --template-file vm-template.json   --parameters vmName=SRV-NEW-01 adminPassword=P@ssw0rd!
+az deployment group create   --resource-group RG-Servers-GR   --template-file vm-template.json   --parameters vmName=VM-NEW-01 adminPassword=P@ssw0rd!
 
 <span class="cmt"># Deploy via PowerShell</span>
-New-AzResourceGroupDeployment   -ResourceGroupName "RG-Servers-GR"   -TemplateFile "vm-template.json"   -vmName "SRV-NEW-01"
+New-AzResourceGroupDeployment   -ResourceGroupName "RG-Servers-GR"   -TemplateFile "vm-template.json"   -vmName "VM-NEW-01"
 
 <span class="cmt"># What-if (preview changes before deploy)</span>
 az deployment group what-if   --resource-group RG-Servers-GR   --template-file vm-template.json
@@ -224,7 +224,7 @@ az deployment group create   --resource-group RG-Servers-GR   --template-spec "/
   </tbody></table>
   <h3>Bicep Example — Same VM as ARM above</h3>
   <pre><code><span class="cmt">// vm.bicep — equivalent to the ARM JSON above</span>
-<span class="kw">param</span> vmName <span class="str">string</span> = <span class="str">'SRV-APP-GR-01'</span>
+<span class="kw">param</span> vmName <span class="str">string</span> = <span class="str">'VM-APP-GR-01'</span>
 <span class="kw">param</span> adminPassword <span class="str">securestring</span>
 <span class="kw">param</span> location <span class="str">string</span> = resourceGroup().location
 
@@ -243,7 +243,7 @@ az deployment group create   --resource-group RG-Servers-GR   --template-spec "/
     hardwareProfile: { vmSize: <span class="str">'Standard_D4s_v5'</span> }
     osProfile: {
       computerName: vmName
-      adminUsername: <span class="str">'septonaadmin'</span>
+      adminUsername: <span class="str">'fabrikamadmin'</span>
       adminPassword: adminPassword
     }
   }

@@ -4,7 +4,7 @@
 
 Systems Administrator με 10+ χρόνια εμπειρίας σε enterprise IT infrastructure management. Εξειδίκευση σε Microsoft ecosystems, virtualization platforms, και network security.
 
-**Current Position:** Systems Administrator @ Septona SA  
+**Current Position:** Systems Administrator @ Confidential Company  
 **Location:** Athens, Greece  
 **Email:** [your-email@example.com]  
 **LinkedIn:** [linkedin.com/in/yourprofile]  
@@ -45,7 +45,7 @@ Systems Administrator με 10+ χρόνια εμπειρίας σε enterprise I
 
 ## 💼 Professional Experience
 
-### Systems Administrator - Septona SA (Current)
+### Systems Administrator - Confidential Company (Current)
 *Multi-site infrastructure management (Greece & Bulgaria)*
 
 **Key Responsibilities:**

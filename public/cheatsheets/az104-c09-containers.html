@@ -144,7 +144,7 @@ code{color:#22d3ee;background:rgba(34,211,238,.07)}
     <tr><td>Billing</td><td>Per vCPU/GB per second</td></tr>
   </tbody></table>
   <pre><code><span class="cmt"># Deploy ACI from ACR image</span>
-az container create   --resource-group RG-Apps-GR   --name myapp-aci   --image septonaacr.azurecr.io/myapp:v1.0   --cpu 1 --memory 1.5   --dns-name-label septona-app-gr   --ports 80   --registry-login-server septonaacr.azurecr.io   --assign-identity  <span class="cmt"># use managed identity for ACR auth</span>
+az container create   --resource-group RG-Apps-GR   --name myapp-aci   --image fabrikamacr.azurecr.io/myapp:v1.0   --cpu 1 --memory 1.5   --dns-name-label fabrikam-app-gr   --ports 80   --registry-login-server fabrikamacr.azurecr.io   --assign-identity  <span class="cmt"># use managed identity for ACR auth</span>
 
 <span class="cmt"># Check logs</span>
 az container logs --resource-group RG-Apps-GR --name myapp-aci</code></pre>
@@ -197,18 +197,18 @@ az container create   --resource-group RG-Apps-GR   --file container-group.yaml<
     <tr><td>Premium</td><td>Geo-replication, Private Link, token auth, 500GB.</td></tr>
   </tbody></table>
   <pre><code><span class="cmt"># Create ACR</span>
-az acr create   --name septonaacr   --resource-group RG-DevOps-GR   --sku Basic
+az acr create   --name fabrikamacr   --resource-group RG-DevOps-GR   --sku Basic
 
 <span class="cmt"># Build image directly in ACR (no local Docker needed)</span>
-az acr build   --registry septonaacr   --image myapp:v1.0   .  <span class="cmt"># current directory with Dockerfile</span>
+az acr build   --registry fabrikamacr   --image myapp:v1.0   .  <span class="cmt"># current directory with Dockerfile</span>
 
 <span class="cmt"># Push local image to ACR</span>
-az acr login --name septonaacr
-docker tag myapp:latest septonaacr.azurecr.io/myapp:v1.0
-docker push septonaacr.azurecr.io/myapp:v1.0
+az acr login --name fabrikamacr
+docker tag myapp:latest fabrikamacr.azurecr.io/myapp:v1.0
+docker push fabrikamacr.azurecr.io/myapp:v1.0
 
 <span class="cmt"># Grant ACI/AKS access to ACR via managed identity</span>
-az role assignment create   --assignee MANAGED_IDENTITY_ID   --role AcrPull   --scope /subscriptions/.../registries/septonaacr</code></pre>
+az role assignment create   --assignee MANAGED_IDENTITY_ID   --role AcrPull   --scope /subscriptions/.../registries/fabrikamacr</code></pre>
 </section><hr>
 
 <section class="section" id="q">

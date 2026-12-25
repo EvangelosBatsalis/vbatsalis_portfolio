@@ -193,16 +193,16 @@ hr{border:none;border-top:1px solid var(--border);margin:34px 0}
     <div class="sh"><div class="si">🗂️</div><div><div class="sn">Lesson 56 · 7.2</div><h2>Management Groups</h2></div></div>
     <p>Τα <strong>Management Groups</strong> είναι containers για subscriptions — επιτρέπουν να εφαρμόζεις policies και RBAC σε πολλαπλά subscriptions ταυτόχρονα.</p>
     <div class="box hl">
-      <div class="box-t">Hierarchy Example — Septona</div>
+      <div class="box-t">Hierarchy Example — Fabrikam</div>
       <pre style="margin:0;font-size:12px"><code>Root Management Group (Tenant)
-  └── Septona-Root MG
+  └── Fabrikam-Root MG
         ├── Production MG
-        │     ├── Subscription: Septona-GR-Prod
-        │     └── Subscription: Septona-BG-Prod
+        │     ├── Subscription: Fabrikam-GR-Prod
+        │     └── Subscription: Fabrikam-BG-Prod
         ├── Development MG
-        │     └── Subscription: Septona-Dev
+        │     └── Subscription: Fabrikam-Dev
         └── Sandbox MG
-              └── Subscription: Septona-Sandbox</code></pre>
+              └── Subscription: Fabrikam-Sandbox</code></pre>
     </div>
     <ul>
       <li>Max <strong>6 levels</strong> deep (not counting root)</li>
@@ -212,12 +212,12 @@ hr{border:none;border-top:1px solid var(--border);margin:34px 0}
     </ul>
     <pre><code><span class="cmt"># Create Management Group</span>
 az account management-group create \
-  <span class="param">--name</span> <span class="str">"Septona-Production"</span> \
-  <span class="param">--display-name</span> <span class="str">"Septona Production"</span>
+  <span class="param">--name</span> <span class="str">"Fabrikam-Production"</span> \
+  <span class="param">--display-name</span> <span class="str">"Fabrikam Production"</span>
 
 <span class="cmt"># Move subscription to Management Group</span>
 az account management-group subscription add \
-  <span class="param">--name</span> <span class="str">"Septona-Production"</span> \
+  <span class="param">--name</span> <span class="str">"Fabrikam-Production"</span> \
   <span class="param">--subscription</span> <span class="str">"SUBSCRIPTION-ID"</span></code></pre>
   </section>
   <hr>
@@ -309,14 +309,14 @@ az policy state list \
     <h3>Remediation Tasks</h3>
     <p>Για policies με <code>DeployIfNotExists</code> ή <code>Modify</code> effect, μπορείς να δημιουργήσεις <strong>Remediation Task</strong> για να φέρεις existing non-compliant resources σε compliance.</p>
     <div class="scen">
-      <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">EcoVadis Compliance — Azure Policy για Septona</span></div>
+      <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Compliance Audit — Azure Policy για Fabrikam</span></div>
       <div class="sc-body">
-        <p><strong>Κατάσταση:</strong> EcoVadis audit απαιτεί: (1) Όλα τα resources να έχουν tags, (2) VMs να έχουν monitoring agent, (3) Storage accounts να χρησιμοποιούν minimum TLS 1.2.</p>
+        <p><strong>Κατάσταση:</strong> Το compliance audit απαιτεί: (1) Όλα τα resources να έχουν tags, (2) VMs να έχουν monitoring agent, (3) Storage accounts να χρησιμοποιούν minimum TLS 1.2.</p>
         <ol class="steps">
           <li><strong>Policy 1 — Require Tags:</strong> Effect: Deny — δεν δημιουργείται resource χωρίς tags "Environment", "CostCenter", "Owner"</li>
           <li><strong>Policy 2 — Azure Monitor Agent:</strong> Effect: DeployIfNotExists — auto-installs monitor agent σε νέα VMs</li>
           <li><strong>Policy 3 — TLS 1.2:</strong> Effect: Deny — αρνείται storage accounts με minimumTlsVersion &lt; TLS1_2</li>
-          <li>Group σε <strong>Initiative: "Septona-Security-Baseline"</strong></li>
+          <li>Group σε <strong>Initiative: "Fabrikam-Security-Baseline"</strong></li>
           <li>Assign initiative σε subscription scope → ισχύει για GR και BG</li>
           <li>Remediation task για existing non-compliant resources</li>
         </ol>
@@ -332,11 +332,11 @@ az policy state list \
     <pre><code><span class="cmt"># Add tags σε resource group</span>
 az group update \
   <span class="param">--name</span> <span class="str">"RG-Production-GR"</span> \
-  <span class="param">--tags</span> Environment=Production CostCenter=IT-GR Owner=vag@septona.gr
+  <span class="param">--tags</span> Environment=Production CostCenter=IT-GR Owner=itadmin@fabrikam.example
 
 <span class="cmt"># Add tag σε specific resource</span>
 az resource tag \
-  <span class="param">--ids</span> <span class="str">"/subscriptions/.../virtualMachines/SRV-APP-01"</span> \
+  <span class="param">--ids</span> <span class="str">"/subscriptions/.../virtualMachines/VM-APP-01"</span> \
   <span class="param">--tags</span> Environment=Production Tier=Application
 
 <span class="cmt"># List resources με specific tag</span>
@@ -418,7 +418,7 @@ az consumption budget create \
   <span class="param">--time-grain</span> <span class="str">"Monthly"</span> \
   <span class="param">--start-date</span> <span class="str">"2026-04-01"</span> \
   <span class="param">--end-date</span> <span class="str">"2027-03-31"</span> \
-  <span class="param">--notifications</span> <span class="str">'[{"enabled":true,"operator":"GreaterThan","threshold":80,"contactEmails":["vag@septona.gr"]}]'</span></code></pre>
+  <span class="param">--notifications</span> <span class="str">'[{"enabled":true,"operator":"GreaterThan","threshold":80,"contactEmails":["itadmin@fabrikam.example"]}]'</span></code></pre>
   </section>
   <hr>
 

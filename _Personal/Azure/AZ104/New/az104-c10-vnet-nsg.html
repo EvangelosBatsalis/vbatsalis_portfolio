@@ -121,7 +121,7 @@ hr{border:none;border-top:1px solid var(--border);margin:30px 0}
   <div class="sh"><div class="si">🌐</div><div><div class="sn">Lesson 130 · 17.1</div><h2>Virtual Networks (VNets)</h2></div></div>
   <p>A <strong>Virtual Network (VNet)</strong> is your isolated private network in Azure — equivalent to an on-premises network segment. Resources in the same VNet can communicate by default.</p>
   <ul>
-    <li><strong>Address space:</strong> One or more CIDR ranges (e.g., 10.10.0.0/16)</li>
+    <li><strong>Address space:</strong> One or more CIDR ranges (e.g., 172.20.0.0/16)</li>
     <li><strong>Region-bound:</strong> VNet belongs to one region — resources in same VNet must be in same region</li>
     <li><strong>Subnets:</strong> VNet divided into subnets — each subnet is a range within VNet address space</li>
     <li><strong>No overlapping:</strong> Peered VNets cannot have overlapping address spaces</li>
@@ -132,25 +132,25 @@ az network vnet create \
   --name VNet-Production-GR \
   --resource-group RG-Network-GR \
   --location westeurope \
-  --address-prefix 10.10.0.0/16 \
+  --address-prefix 172.20.0.0/16 \
   --subnet-name Subnet-Servers \
-  --subnet-prefix 10.10.1.0/24
+  --subnet-prefix 172.20.1.0/24
 
 az network vnet subnet create \
   --name Subnet-DMZ \
   --resource-group RG-Network-GR \
   --vnet-name VNet-Production-GR \
-  --address-prefix 10.10.2.0/24</code></pre>
+  --address-prefix 172.20.2.0/24</code></pre>
   <div class="scen">
-    <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Septona Azure Network Architecture</span></div>
+    <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Fabrikam Azure Network Architecture</span></div>
     <div class="sc-body">
-      <p><strong>VNet-Production-GR: 10.10.0.0/16</strong><br>
-      ├── Subnet-Servers: 10.10.1.0/24 (VMs, app servers)<br>
-      ├── Subnet-DB: 10.10.2.0/24 (Azure SQL, no public internet)<br>
-      ├── Subnet-Management: 10.10.3.0/24 (Bastion, jump hosts)<br>
-      ├── AzureBastionSubnet: 10.10.255.0/26 (required name, /26 min)<br>
-      └── GatewaySubnet: 10.10.254.0/27 (required name for VPN GW)</p>
-      <p>Αυτό αντιστοιχεί στο FortiGate VLAN setup που χρησιμοποιείς στο Septona on-prem!</p>
+      <p><strong>VNet-Production-GR: 172.20.0.0/16</strong><br>
+      ├── Subnet-Servers: 172.20.1.0/24 (VMs, app servers)<br>
+      ├── Subnet-DB: 172.20.2.0/24 (Azure SQL, no public internet)<br>
+      ├── Subnet-Management: 172.20.3.0/24 (Bastion, jump hosts)<br>
+      ├── AzureBastionSubnet: 172.20.255.0/26 (required name, /26 min)<br>
+      └── GatewaySubnet: 172.20.254.0/27 (required name for VPN GW)</p>
+      <p>Αυτό αντιστοιχεί στο firewall VLAN setup που χρησιμοποιείς στο Fabrikam on-prem!</p>
     </div>
   </div>
 </section><hr>
@@ -255,7 +255,7 @@ az network vnet peering create \
   <h3>Public DNS Zones</h3>
   <ul>
     <li>Host your domain's DNS records in Azure (NS records at registrar)</li>
-    <li>Create: Portal → DNS Zones → Create → enter domain name (e.g., septona.gr)</li>
+    <li>Create: Portal → DNS Zones → Create → enter domain name (e.g., fabrikam.example)</li>
     <li>Azure gives you 4 name servers — update at domain registrar</li>
     <li>Add A, CNAME, MX, TXT records as needed</li>
   </ul>
@@ -274,18 +274,18 @@ az network vnet peering create \
   <pre><code><span class="cmt"># Create private DNS zone</span>
 az network private-dns zone create \
   --resource-group RG-Network-GR \
-  --name septona.internal
+  --name fabrikam.internal
 
 <span class="cmt"># Link to VNet (enable auto-registration)</span>
 az network private-dns link vnet create \
   --resource-group RG-Network-GR \
-  --zone-name septona.internal \
+  --zone-name fabrikam.internal \
   --name Link-VNet-Production-GR \
   --virtual-network VNet-Production-GR \
   --registration-enabled true
 
 <span class="cmt"># With registration=true, VMs in VNet auto-register their hostnames</span>
-<span class="cmt"># SRV-APP-GR-01 → srv-app-gr-01.septona.internal</span></code></pre>
+<span class="cmt"># VM-APP-GR-01 → vm-app-gr-01.fabrikam.internal</span></code></pre>
   <div class="alert info"><span class="ai">💡</span><div class="ab"><strong>Auto-registration:</strong> Enable on at most 1 VNet per private zone. Can LINK (without registration) to up to 1000 VNets. VMs auto-register A and PTR records when auto-registration enabled.</div></div>
 </section><hr>
 
@@ -361,7 +361,7 @@ az network asg create --name ASG-DatabaseServers --resource-group RG-Network-GR
 <span class="cmt"># Associate VM NIC with ASG</span>
 az network nic ip-config update \
   --resource-group RG-Network-GR \
-  --nic-name SRV-WEB-01-NIC \
+  --nic-name VM-WEB-01-NIC \
   --name ipconfig1 \
   --application-security-groups ASG-WebServers
 

@@ -52,7 +52,7 @@
   <div class="alert exam"><span class="ai">🎯</span><div class="ab"><strong>Premium = No Geo:</strong> Premium accounts support LRS and ZRS only — no GRS/GZRS. Cannot change performance tier after creation. Naming: 3–24 chars, lowercase+numbers, globally unique.</div></div>
   <pre><code><span class="cmt"># Create Storage Account</span>
 az storage account create \
-  <span class="param">--name</span> <span class="str">septonabackupgr</span> \
+  <span class="param">--name</span> <span class="str">fabrikambackupgr</span> \
   <span class="param">--resource-group</span> <span class="str">RG-Storage-GR</span> \
   <span class="param">--location</span> <span class="str">westeurope</span> \
   <span class="param">--sku</span> <span class="str">Standard_GRS</span> \
@@ -135,7 +135,7 @@ az storage account create \
   <div class="alert exam"><span class="ai">🎯</span><div class="ab"><strong>Revoke SAS:</strong> To instantly revoke a SAS: if it uses a Stored Access Policy → delete/modify the policy. If signed with account key → rotate the key (affects ALL SAS signed with that key). User Delegation SAS → revoke the Entra ID permissions.</div></div>
   <pre><code><span class="cmt"># Generate SAS token for blob (read, 48h)</span>
 az storage blob generate-sas \
-  <span class="param">--account-name</span> <span class="str">septonabackupgr</span> \
+  <span class="param">--account-name</span> <span class="str">fabrikambackupgr</span> \
   <span class="param">--container-name</span> <span class="str">backups</span> \
   <span class="param">--name</span> <span class="str">vm-backup-2026.vhd</span> \
   <span class="param">--permissions</span> <span class="str">r</span> \
@@ -180,7 +180,7 @@ az storage blob generate-sas \
   }]
 }</code></pre>
   <div class="scen">
-    <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Cosmoprof Assets — Tiered Storage</span></div>
+    <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Trade Show Assets — Tiered Storage</span></div>
     <div class="sc-body">
       <p><strong>Κατάσταση:</strong> Εκατοντάδες GB φωτογραφίες/videos από εκθέσεις. Πρόσφατα 30 ημερών = γρήγορη πρόσβαση. Παλαιότερα σπάνια χρειάζονται.</p>
       <ol class="steps">
@@ -203,13 +203,13 @@ azcopy login
 
 <span class="cmt"># Upload directory</span>
 azcopy copy <span class="str">'C:\Backups\'</span> \
-  <span class="str">'https://septonabackup.blob.core.windows.net/backups/'</span> \
+  <span class="str">'https://fabrikambackup.blob.core.windows.net/backups/'</span> \
   <span class="param">--recursive</span>
 
 <span class="cmt"># Sync (incremental — only changed files)</span>
 azcopy sync \
   <span class="str">'C:\FileServer\'</span> \
-  <span class="str">'https://septonafiles.blob.core.windows.net/shared?SAS'</span> \
+  <span class="str">'https://fabrikamfiles.blob.core.windows.net/shared?SAS'</span> \
   <span class="param">--recursive</span> <span class="param">--delete-destination</span> <span class="str">true</span>
 
 <span class="cmt"># Server-side copy between accounts</span>
@@ -239,19 +239,19 @@ azcopy copy \
   <h3>Azure File Sync</h3>
   <p>Syncs on-premises Windows file servers with Azure Files. Enables cloud tiering — cold files move to cloud, freeing local disk.</p>
   <pre><code><span class="cmt"># Mount Azure File Share on Windows</span>
-net use Z: \\septonafiles.file.core.windows.net\shared /user:AZURE\septonafiles <span class="str">ACCESS_KEY</span>
+net use Z: \\fabrikamfiles.file.core.windows.net\shared /user:AZURE\fabrikamfiles <span class="str">ACCESS_KEY</span>
 
 <span class="cmt"># Create file share</span>
 az storage share create \
   <span class="param">--name</span> <span class="str">company-shared</span> \
-  <span class="param">--account-name</span> <span class="str">septonafiles</span> \
+  <span class="param">--account-name</span> <span class="str">fabrikamfiles</span> \
   <span class="param">--quota</span> <span class="val">100</span></code></pre>
   <div class="scen">
-    <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">File Server Migration — Septona GR</span></div>
+    <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">File Server Migration — Fabrikam GR</span></div>
     <div class="sc-body">
       <p><strong>Κατάσταση:</strong> On-prem file server (2TB data) πρέπει να μεταφερθεί στο cloud. Users πρέπει να εξακολουθούν να βλέπουν Z:\ drive.</p>
       <ol class="steps">
-        <li>Δημιουργία Azure File Share: <code>septona-shared</code></li>
+        <li>Δημιουργία Azure File Share: <code>fabrikam-shared</code></li>
         <li>Deploy Azure File Sync agent στον on-prem server</li>
         <li>Register server, create Sync Group</li>
         <li>Server Endpoint: <code>D:\CompanyShare</code>, Cloud Tiering: ON (80% free space)</li>

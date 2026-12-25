@@ -137,8 +137,8 @@ hr{border:none;border-top:1px solid var(--border);margin:28px 0}
   <pre><code><span class="cmt"># Enable diagnostic settings for VM — send to Log Analytics</span>
 az monitor diagnostic-settings create \
   --name VMDiagnostics \
-  --resource /subscriptions/.../VMs/SRV-APP-GR-01 \
-  --workspace /subscriptions/.../workspaces/LAW-Septona \
+  --resource /subscriptions/.../VMs/VM-APP-GR-01 \
+  --workspace /subscriptions/.../workspaces/LAW-Fabrikam \
   --logs '[{"category":"Administrative","enabled":true}]' \
   --metrics '[{"category":"AllMetrics","enabled":true}]'</code></pre>
   <div class="alert info"><span class="ai">💡</span><div class="ab"><strong>Not automatic:</strong> Resource logs require Diagnostic Settings to be explicitly enabled. Each resource has its own settings. Azure Policy can enforce "DeployIfNotExists" to auto-configure Diagnostic Settings on new resources.</div></div>
@@ -164,7 +164,7 @@ az monitor diagnostic-settings create \
 <span class="cm">// Filter records</span>
 <span class="kw2">Heartbeat</span>
 | <span class="fn">where</span> TimeGenerated <span class="op2">></span> ago(1h)
-| <span class="fn">where</span> Computer <span class="op2">contains</span> <span class="str2">"SRV-APP"</span>
+| <span class="fn">where</span> Computer <span class="op2">contains</span> <span class="str2">"VM-APP"</span>
 
 <span class="cm">// Count VMs by OS</span>
 <span class="kw2">Heartbeat</span>
@@ -221,23 +221,23 @@ az monitor diagnostic-settings create \
   </ul>
   <pre><code><span class="cmt"># Create metric alert — CPU > 80% for 5min</span>
 az monitor metrics alert create \
-  --name Alert-HighCPU-SRV-APP \
+  --name Alert-HighCPU-VM-APP \
   --resource-group RG-Servers-GR \
-  --scopes /subscriptions/.../VMs/SRV-APP-GR-01 \
+  --scopes /subscriptions/.../VMs/VM-APP-GR-01 \
   --condition "avg Percentage CPU > 80" \
   --window-size 5m \
   --evaluation-frequency 1m \
   --severity 2 \
   --action /subscriptions/.../actionGroups/IT-Alerts</code></pre>
   <div class="scen">
-    <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Septona IT Monitoring Setup</span></div>
+    <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Fabrikam IT Monitoring Setup</span></div>
     <div class="sc-body">
       <p><strong>Goal:</strong> Alert IT team when production VMs have high CPU, disk full, or service failure.</p>
       <ol class="steps">
-        <li>Create Log Analytics Workspace: LAW-Septona-Production</li>
+        <li>Create Log Analytics Workspace: LAW-Fabrikam-Production</li>
         <li>Enable VM Insights on all production VMs (installs AMA)</li>
-        <li>Diagnostic Settings: Activity Log → LAW-Septona</li>
-        <li>Create Action Group: AG-IT-Alerts → Email: vag@septona.gr, SMS: +30...</li>
+        <li>Diagnostic Settings: Activity Log → LAW-Fabrikam</li>
+        <li>Create Action Group: AG-IT-Alerts → Email: itadmin@fabrikam.example, SMS: +30...</li>
         <li>Alert 1: CPU > 90% for 10 min → Severity 1 → AG-IT-Alerts</li>
         <li>Alert 2: Disk free < 10% → Severity 2 → AG-IT-Alerts</li>
         <li>KQL scheduled alert: Failed logins > 10 in 1h → Severity 0 (Critical)</li>

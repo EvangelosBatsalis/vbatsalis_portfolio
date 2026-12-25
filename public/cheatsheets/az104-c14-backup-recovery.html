@@ -125,13 +125,13 @@ hr{border:none;border-top:1px solid var(--border);margin:28px 0}
   </ul>
   <pre><code><span class="cmt"># Create Recovery Services Vault</span>
 az backup vault create \
-  --name RSV-Septona-Production \
+  --name RSV-Fabrikam-Production \
   --resource-group RG-Backup-GR \
   --location westeurope
 
 <span class="cmt"># Set storage redundancy to GRS (before first backup)</span>
 az backup vault backup-properties set \
-  --name RSV-Septona-Production \
+  --name RSV-Fabrikam-Production \
   --resource-group RG-Backup-GR \
   --backup-storage-redundancy GeoRedundant</code></pre>
 </section><hr>
@@ -149,24 +149,24 @@ az backup vault backup-properties set \
   <pre><code><span class="cmt"># Enable backup for VM</span>
 az backup protection enable-for-vm \
   --resource-group RG-Backup-GR \
-  --vault-name RSV-Septona-Production \
-  --vm /subscriptions/.../VMs/SRV-APP-GR-01 \
+  --vault-name RSV-Fabrikam-Production \
+  --vm /subscriptions/.../VMs/VM-APP-GR-01 \
   --policy-name DefaultPolicy
 
 <span class="cmt"># Trigger immediate backup</span>
 az backup protection backup-now \
   --resource-group RG-Backup-GR \
-  --vault-name RSV-Septona-Production \
+  --vault-name RSV-Fabrikam-Production \
   --container-name IaasVMContainer;iaasvmcontainer... \
-  --item-name SRV-APP-GR-01 \
+  --item-name VM-APP-GR-01 \
   --backup-management-type AzureIaasVM
 
 <span class="cmt"># List recovery points</span>
 az backup recoverypoint list \
   --resource-group RG-Backup-GR \
-  --vault-name RSV-Septona-Production \
-  --container-name SRV-APP-GR-01 \
-  --item-name SRV-APP-GR-01 \
+  --vault-name RSV-Fabrikam-Production \
+  --container-name VM-APP-GR-01 \
+  --item-name VM-APP-GR-01 \
   --backup-management-type AzureIaasVM</code></pre>
   <h3>Restore Options</h3>
   <table class="tbl"><thead><tr><th>Option</th><th>What restores</th><th>Use When</th></tr></thead><tbody>
@@ -218,7 +218,7 @@ az backup recoverypoint list \
       <li>Most features</li>
     </ul></div>
   </div>
-  <div class="alert info"><span class="ai">💡</span><div class="ab"><strong>For Septona:</strong> On-prem file servers in GR office → MARS Agent → RSV in West Europe. Simple, no extra infrastructure. For full server workload backup including SQL → MABS on a dedicated server.</div></div>
+  <div class="alert info"><span class="ai">💡</span><div class="ab"><strong>For Fabrikam:</strong> On-prem file servers in GR office → MARS Agent → RSV in West Europe. Simple, no extra infrastructure. For full server workload backup including SQL → MABS on a dedicated server.</div></div>
 </section><hr>
 
 <section class="section" id="s5">
@@ -257,8 +257,8 @@ az backup recoverypoint list \
   <pre><code><span class="cmt"># Enable ASR replication for VM (Azure → Azure)</span>
 az site-recovery vm replication create \
   --resource-group RG-DR-NE \
-  --vault-name RSV-Septona-DR \
-  --name SRV-APP-GR-01 \
+  --vault-name RSV-Fabrikam-DR \
+  --name VM-APP-GR-01 \
   --target-resource-group-name RG-Servers-NE \
   --target-virtual-network-name VNet-DR-NE \
   --target-availability-zone 1 \
@@ -276,7 +276,7 @@ az site-recovery vm replication create \
   </tbody></table>
   <div class="alert exam"><span class="ai">🎯</span><div class="ab"><strong>Test Failover is non-disruptive.</strong> Always run Test Failover periodically to validate your DR plan works. It creates a temporary VM in an isolated network — no impact on production or replication. Clean up after testing to avoid costs.</div></div>
   <div class="scen">
-    <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">DR Plan — Septona Production VMs</span></div>
+    <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">DR Plan — Fabrikam Production VMs</span></div>
     <div class="sc-body">
       <p><strong>Setup:</strong> Primary: West Europe (GR/BG servers). DR: North Europe.</p>
       <ol class="steps">

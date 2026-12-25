@@ -69,7 +69,7 @@ az network lb probe create   --resource-group RG-Network-GR   --lb-name LB-WebSe
 az network lb rule create   --resource-group RG-Network-GR   --lb-name LB-WebServers   --name LBRule-HTTP   --protocol Tcp   --frontend-port 80   --backend-port 80   --frontend-ip-name FE-Web   --backend-pool-name BE-WebPool   --probe-name HealthProbe-HTTP
 
 <span class="cmt"># Add VM NIC to backend pool</span>
-az network nic ip-config update   --resource-group RG-Servers-GR   --nic-name SRV-WEB-01-NIC   --name ipconfig1   --lb-name LB-WebServers   --lb-address-pools BE-WebPool</code></pre>
+az network nic ip-config update   --resource-group RG-Servers-GR   --nic-name VM-WEB-01-NIC   --name ipconfig1   --lb-name LB-WebServers   --lb-address-pools BE-WebPool</code></pre>
 </section><hr>
 
 <section class="section" id="s3">
@@ -89,7 +89,7 @@ az network nic ip-config update   --resource-group RG-Servers-GR   --nic-name SR
 <h3>Key Features</h3>
 <ul>
 <li><strong>URL-based routing:</strong> <code>/api/*</code> → API servers, <code>/images/*</code> → image servers</li>
-<li><strong>Host-based routing:</strong> <code>api.septona.gr</code> → API pool, <code>www.septona.gr</code> → web pool</li>
+<li><strong>Host-based routing:</strong> <code>api.fabrikam.example</code> → API pool, <code>www.fabrikam.example</code> → web pool</li>
 <li><strong>SSL termination:</strong> Decrypts HTTPS at gateway — backend VMs get plain HTTP</li>
 <li><strong>Cookie-based session affinity:</strong> Same user → same backend VM</li>
 <li><strong>WAF (Web Application Firewall):</strong> OWASP rule sets, protect against SQLi, XSS</li>

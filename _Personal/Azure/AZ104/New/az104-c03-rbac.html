@@ -259,7 +259,7 @@ hr{border:none;border-top:1px solid var(--border);margin:34px 0}
     <div class="alert info"><span class="ai">💡</span><div class="ab"><strong>Entra ID Roles vs RBAC Roles:</strong> Δύο ξεχωριστά role systems! Entra ID roles (Global Admin, User Admin) ελέγχουν Entra ID objects. Azure RBAC roles ελέγχουν Azure resources. Global Admin δεν έχει αυτόματα πρόσβαση σε Azure VMs — χρειάζεται RBAC assignment.</div></div>
     <pre><code><span class="cmt"># Assign Contributor role σε user για specific RG</span>
 az role assignment create \
-  <span class="param">--assignee</span> <span class="str">"developer@septona.gr"</span> \
+  <span class="param">--assignee</span> <span class="str">"developer@fabrikam.example"</span> \
   <span class="param">--role</span> <span class="str">"Contributor"</span> \
   <span class="param">--resource-group</span> <span class="str">"RG-Dev-GR"</span>
 
@@ -284,12 +284,12 @@ az role assignment list \
     <div class="sh"><div class="si">🛠️</div><div><div class="sn">Lesson 43 · 6.6</div><h2>Custom RBAC Roles</h2></div></div>
     <p>Όταν τα built-in roles δεν καλύπτουν ακριβώς αυτό που θέλεις, δημιουργείς <strong>custom role</strong>. Μέχρι <strong>5000 custom roles</strong> ανά tenant.</p>
     <div class="scen">
-      <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Custom Role — Septona VM Operator</span></div>
+      <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Custom Role — Fabrikam VM Operator</span></div>
       <div class="sc-body">
         <p><strong>Κατάσταση:</strong> Το operations team πρέπει να μπορεί να start/stop/restart VMs αλλά ΌΧΙ να τα δημιουργεί ή διαγράφει. Κανένα built-in role δεν ταιριάζει ακριβώς.</p>
         <pre><code><span class="cmt"># custom-vm-operator.json</span>
 {
-  <span class="str">"Name"</span>: <span class="str">"Septona VM Operator"</span>,
+  <span class="str">"Name"</span>: <span class="str">"Fabrikam VM Operator"</span>,
   <span class="str">"Description"</span>: <span class="str">"Start, stop, restart VMs only"</span>,
   <span class="str">"Actions"</span>: [
     <span class="str">"Microsoft.Compute/virtualMachines/start/action"</span>,
@@ -308,7 +308,7 @@ az role definition create <span class="param">--role-definition</span> custom-vm
 <span class="cmt"># Assign σε operations team group</span>
 az role assignment create \
   <span class="param">--assignee</span> <span class="str">"GRP-OPERATIONS-OBJECT-ID"</span> \
-  <span class="param">--role</span> <span class="str">"Septona VM Operator"</span> \
+  <span class="param">--role</span> <span class="str">"Fabrikam VM Operator"</span> \
   <span class="param">--scope</span> <span class="str">"/subscriptions/SUBSCRIPTION-ID"</span></code></pre>
       </div>
     </div>
@@ -343,17 +343,17 @@ az role assignment create \
     <pre><code><span class="cmt"># Enable system-assigned managed identity σε VM</span>
 az vm identity assign \
   <span class="param">--resource-group</span> <span class="str">"RG-Servers-GR"</span> \
-  <span class="param">--name</span> <span class="str">"SRV-APP-GR-01"</span>
+  <span class="param">--name</span> <span class="str">"VM-APP-GR-01"</span>
 
 <span class="cmt"># Assign role στο managed identity (π.χ. read storage)</span>
 <span class="val">IDENTITY_ID</span>=$(az vm show \
-  <span class="param">-g</span> RG-Servers-GR <span class="param">-n</span> SRV-APP-GR-01 \
+  <span class="param">-g</span> RG-Servers-GR <span class="param">-n</span> VM-APP-GR-01 \
   <span class="param">--query</span> <span class="str">"identity.principalId"</span> <span class="param">-o tsv</span>)
 
 az role assignment create \
   <span class="param">--assignee</span> <span class="val">$IDENTITY_ID</span> \
   <span class="param">--role</span> <span class="str">"Storage Blob Data Reader"</span> \
-  <span class="param">--scope</span> <span class="str">"/subscriptions/.../storageAccounts/septonabackup"</span>
+  <span class="param">--scope</span> <span class="str">"/subscriptions/.../storageAccounts/fabrikambackup"</span>
 
 <span class="cmt"># Τώρα το VM μπορεί να access storage χωρίς storage keys!</span>
 <span class="cmt"># Στον κώδικα χρησιμοποιείς DefaultAzureCredential()</span></code></pre>
@@ -366,14 +366,14 @@ az role assignment create \
     <ul>
       <li>Portal: Resource → Access Control (IAM) → Check Access → επιλέγεις user/group</li>
       <li>Βλέπεις: ποια roles έχει, από ποιο scope, inherited ή direct</li>
-      <li>PowerShell: <code>Get-AzRoleAssignment -SignInName "user@septona.gr"</code></li>
+      <li>PowerShell: <code>Get-AzRoleAssignment -SignInName "user@fabrikam.example"</code></li>
     </ul>
     <div class="scen">
       <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Access Troubleshooting — "Why can't I delete this VM?"</span></div>
       <div class="sc-body">
         <p><strong>Κατάσταση:</strong> Developer λέει "μπορώ να δω τα VMs αλλά δεν μπορώ να τα διαγράψω". Τι ελέγχεις;</p>
         <ol class="steps">
-          <li>Portal → RG-Dev-GR → Access Control (IAM) → Check Access → developer@septona.gr</li>
+          <li>Portal → RG-Dev-GR → Access Control (IAM) → Check Access → developer@fabrikam.example</li>
           <li>Βλέπεις: Reader role σε Subscription (inherited) + Virtual Machine Contributor σε RG</li>
           <li>VM Contributor = μπορεί να manage VMs αλλά όχι να τα διαγράψει από RG? Ναι, μπορεί delete VM αλλά...<br>Ελέγχεις: υπάρχει <strong>Delete Lock</strong> στο RG;</li>
           <li>Portal → RG-Dev-GR → Locks → βρίσκεις CanNotDelete lock</li>

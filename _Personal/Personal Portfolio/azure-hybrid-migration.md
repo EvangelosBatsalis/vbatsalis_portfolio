@@ -2,7 +2,7 @@
 
 ## 📋 Project Overview
 
-**Client/Company:** Septona SA  
+**Client/Company:** Confidential  
 **Project Duration:** January 2024 - June 2024 (6 months)  
 **Team Size:** 2 (Lead Administrator + Junior Admin)  
 **Budget:** €25,000  
@@ -26,7 +26,7 @@ Migration of on-premise Active Directory and Exchange infrastructure to Azure hy
 ## 🔍 Business Challenge
 
 ### Problem Statement
-Septona SA operated a fully on-premise infrastructure with:
+The company operated a fully on-premise infrastructure with:
 - Aging Exchange 2013 servers requiring replacement
 - Limited disaster recovery capabilities for email
 - High maintenance costs for on-premise servers
@@ -181,7 +181,7 @@ Septona SA operated a fully on-premise infrastructure with:
 # UPN Update Script
 $users = Get-ADUser -Filter * -Properties UserPrincipalName
 foreach ($user in $users) {
-    $newUPN = $user.SamAccountName + "@septona.gr"
+    $newUPN = $user.SamAccountName + "@fabrikam.example"
     Set-ADUser -Identity $user -UserPrincipalName $newUPN
     Write-Host "Updated: $($user.SamAccountName) → $newUPN"
 }
@@ -260,11 +260,11 @@ Pilot Phase:
 # Exchange Online Migration Batch
 New-MigrationBatch -Name "Wave1-Admin" `
     -SourceEndpoint "OnPremHybrid" `
-    -TargetDeliveryDomain "septona.mail.onmicrosoft.com" `
+    -TargetDeliveryDomain "fabrikam.mail.onmicrosoft.com" `
     -CSVData ([System.IO.File]::ReadAllBytes("C:\Migration\Wave1.csv")) `
     -AutoStart `
     -AutoComplete `
-    -NotificationEmails "admin@septona.gr"
+    -NotificationEmails "admin@fabrikam.example"
 ```
 
 ---
@@ -492,4 +492,4 @@ Jun 2024  │████████│ Phase 5: Optimization
 
 ---
 
-*For questions or more details about this project, contact: your-email@septona.gr*
+*For questions or more details about this project, contact: your-email@fabrikam.example*

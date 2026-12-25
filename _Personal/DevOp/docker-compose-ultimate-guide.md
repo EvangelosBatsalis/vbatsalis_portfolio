@@ -361,8 +361,8 @@ networks:
     ipam:
       driver: default
       config:
-        - subnet: 10.10.220.0/24
-          gateway: 10.10.220.1
+        - subnet: 172.20.220.0/24
+          gateway: 172.20.220.1
     driver_opts:
       com.docker.network.bridge.name: br-backend
       
@@ -380,7 +380,7 @@ services:
   db:
     networks:
       backend:
-        ipv4_address: 10.10.220.10
+        ipv4_address: 172.20.220.10
 ```
 
 ### Volumes Configuration
@@ -652,7 +652,7 @@ networks:
     driver: bridge
     ipam:
       config:
-        - subnet: 10.10.99.0/24
+        - subnet: 172.20.99.0/24
 ```
 
 ### 4. WordPress με MySQL

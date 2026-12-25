@@ -51,14 +51,14 @@ pre code{background:none!important}
 <h3>IP Flow Verify</h3>
 <p>Tests a specific traffic flow against NSG rules. Input: source IP, destination IP, port, protocol, direction. Output: Allow or Deny + which NSG rule caused it.</p>
 <pre><code><span class="cmt"># Test if RDP is allowed from my IP to VM</span>
-az network watcher test-ip-flow   --resource-group RG-Servers-GR   --vm SRV-APP-GR-01   --direction Inbound   --protocol TCP   --local 10.10.1.4:3389   --remote 1.2.3.4:5000</code></pre>
+az network watcher test-ip-flow   --resource-group RG-Servers-GR   --vm VM-APP-GR-01   --direction Inbound   --protocol TCP   --local 172.20.1.4:3389   --remote 1.2.3.4:5000</code></pre>
 <h3>Next Hop</h3>
 <p>Shows the next hop type and IP for traffic leaving a VM's NIC. Types: Internet, VirtualAppliance, VirtualNetworkGateway, VnetLocal, None (no route).</p>
 <pre><code><span class="cmt"># Check routing from VM to external IP</span>
-az network watcher show-next-hop   --resource-group RG-Servers-GR   --vm SRV-APP-GR-01   --source-ip 10.10.1.4   --dest-ip 8.8.8.8</code></pre>
+az network watcher show-next-hop   --resource-group RG-Servers-GR   --vm VM-APP-GR-01   --source-ip 172.20.1.4   --dest-ip 8.8.8.8</code></pre>
 <h3>Packet Capture</h3>
 <pre><code><span class="cmt"># Start packet capture (stores to storage account)</span>
-az network watcher packet-capture create   --resource-group RG-Servers-GR   --vm SRV-APP-GR-01   --name CaptureHTTPS   --storage-account septonadiag   --filters '[{"protocol":"TCP","remotePort":"443"}]'</code></pre>
+az network watcher packet-capture create   --resource-group RG-Servers-GR   --vm VM-APP-GR-01   --name CaptureHTTPS   --storage-account fabrikamdiag   --filters '[{"protocol":"TCP","remotePort":"443"}]'</code></pre>
 <div class="alert exam"><span class="ai">🎯</span><div class="ab"><strong>IP Flow Verify vs Next Hop:</strong><br>
 IP Flow Verify = Is traffic ALLOWED by NSG? (firewall perspective)<br>
 Next Hop = WHERE does traffic GO? (routing perspective)<br>
@@ -76,15 +76,15 @@ Both together = complete network troubleshooting picture.</div></div>
 <li>Can be analyzed in: Traffic Analytics (via Log Analytics), Splunk, Grafana</li>
 </ul>
 <pre><code><span class="cmt"># Enable NSG Flow Logs</span>
-az network watcher flow-log create   --resource-group RG-Network-GR   --name FlowLog-NSG-Servers   --nsg NSG-Servers-GR   --storage-account septonadiag   --enabled true   --retention 30   --format JSON   --log-version 2</code></pre>
+az network watcher flow-log create   --resource-group RG-Network-GR   --name FlowLog-NSG-Servers   --nsg NSG-Servers-GR   --storage-account fabrikamdiag   --enabled true   --retention 30   --format JSON   --log-version 2</code></pre>
 <div class="scen">
 <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Network Troubleshooting — VM Can't Reach SQL Server</span></div>
 <div class="sc-body">
-<p><strong>Problem:</strong> App VM (10.10.1.10) can't connect to SQL Server (10.10.2.20) on port 1433.</p>
+<p><strong>Problem:</strong> App VM (172.20.1.10) can't connect to SQL Server (172.20.2.20) on port 1433.</p>
 <ol class="steps">
-<li><strong>IP Flow Verify:</strong> Source=10.10.1.10, Dest=10.10.2.20, Port=1433, Protocol=TCP → Result: DENY, Rule: DenyAll (NSG-Database)</li>
+<li><strong>IP Flow Verify:</strong> Source=172.20.1.10, Dest=172.20.2.20, Port=1433, Protocol=TCP → Result: DENY, Rule: DenyAll (NSG-Database)</li>
 <li>NSG-Database doesn't have rule for port 1433 from app subnet</li>
-<li>Add rule: Allow TCP 1433 from 10.10.1.0/24 to SQL servers</li>
+<li>Add rule: Allow TCP 1433 from 172.20.1.0/24 to SQL servers</li>
 <li>Verify with IP Flow Verify again → Allow</li>
 <li>Enable NSG Flow Logs to monitor ongoing traffic</li>
 </ol>

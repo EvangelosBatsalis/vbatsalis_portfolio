@@ -144,9 +144,9 @@ code{color:#f472b6;background:rgba(244,114,182,.07)}
     <li><strong>Default URL:</strong> <code>appname.azurewebsites.net</code></li>
   </ul>
   <pre><code><span class="cmt"># Create App Service Plan + Web App</span>
-az appservice plan create   --name ASP-Septona-Production   --resource-group RG-Web-GR   --sku S2 --is-linux
+az appservice plan create   --name ASP-Fabrikam-Production   --resource-group RG-Web-GR   --sku S2 --is-linux
 
-az webapp create   --name septona-portal   --resource-group RG-Web-GR   --plan ASP-Septona-Production   --runtime "NODE:20-lts"</code></pre>
+az webapp create   --name fabrikam-portal   --resource-group RG-Web-GR   --plan ASP-Fabrikam-Production   --runtime "NODE:20-lts"</code></pre>
 </section><hr>
 
 <section class="section" id="s3">
@@ -160,7 +160,7 @@ az webapp create   --name septona-portal   --resource-group RG-Web-GR   --plan A
     <tr><td>Container Registry</td><td>Pull from ACR/Docker Hub</td><td>Containerized apps</td></tr>
   </tbody></table>
   <pre><code><span class="cmt"># Deploy ZIP file</span>
-az webapp deploy   --resource-group RG-Web-GR   --name septona-portal   --src-path ./dist.zip   --type zip</code></pre>
+az webapp deploy   --resource-group RG-Web-GR   --name fabrikam-portal   --src-path ./dist.zip   --type zip</code></pre>
 </section><hr>
 
 <section class="section" id="s4">
@@ -174,16 +174,16 @@ az webapp deploy   --resource-group RG-Web-GR   --name septona-portal   --src-pa
     <li>Swap warms up new version in staging before routing traffic</li>
   </ul>
   <pre><code><span class="cmt"># Create staging slot</span>
-az webapp deployment slot create   --name septona-portal   --resource-group RG-Web-GR   --slot staging
+az webapp deployment slot create   --name fabrikam-portal   --resource-group RG-Web-GR   --slot staging
 
 <span class="cmt"># Swap staging → production</span>
-az webapp deployment slot swap   --name septona-portal   --resource-group RG-Web-GR   --slot staging   --target-slot production</code></pre>
+az webapp deployment slot swap   --name fabrikam-portal   --resource-group RG-Web-GR   --slot staging   --target-slot production</code></pre>
   <div class="scen">
-    <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Zero-Downtime Release — Septona Portal</span></div>
+    <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Zero-Downtime Release — Fabrikam Portal</span></div>
     <div class="sc-body">
       <p><strong>Flow:</strong> Dev deploys to staging slot → QA tests at staging URL → If OK, swap to production (instant, zero downtime). If problem → swap back.</p>
       <ol class="steps">
-        <li>Deploy v2.0 to <code>septona-portal-staging.azurewebsites.net</code></li>
+        <li>Deploy v2.0 to <code>fabrikam-portal-staging.azurewebsites.net</code></li>
         <li>QA team validates — all tests pass</li>
         <li>Swap slots → staging becomes production instantly</li>
         <li>Old production is now in staging slot — easy rollback if needed</li>
@@ -220,16 +220,16 @@ az webapp deployment slot swap   --name septona-portal   --resource-group RG-Web
   <div class="sh"><div class="si">🔒</div><div><div class="sn">Lessons 119–120 · 15.6</div><h2>Custom Domain &amp; TLS</h2></div></div>
   <h3>Custom Domain Setup</h3>
   <ol>
-    <li>Buy domain or use existing (e.g. portal.septona.gr)</li>
-    <li>Add CNAME: <code>portal → septona-portal.azurewebsites.net</code> (or A record with public IP)</li>
+    <li>Buy domain or use existing (e.g. portal.fabrikam.example)</li>
+    <li>Add CNAME: <code>portal → fabrikam-portal.azurewebsites.net</code> (or A record with public IP)</li>
     <li>App Service → Custom Domains → Add custom domain → Verify DNS ownership (TXT record)</li>
     <li>Bind SSL certificate (managed free certificate or bring your own)</li>
   </ol>
   <pre><code><span class="cmt"># Add custom domain</span>
-az webapp config hostname add   --webapp-name septona-portal   --resource-group RG-Web-GR   --hostname portal.septona.gr
+az webapp config hostname add   --webapp-name fabrikam-portal   --resource-group RG-Web-GR   --hostname portal.fabrikam.example
 
 <span class="cmt"># Create free managed certificate</span>
-az webapp config ssl create   --name septona-portal   --resource-group RG-Web-GR   --hostname portal.septona.gr</code></pre>
+az webapp config ssl create   --name fabrikam-portal   --resource-group RG-Web-GR   --hostname portal.fabrikam.example</code></pre>
 </section><hr>
 
 <section class="section" id="s7">

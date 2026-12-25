@@ -256,7 +256,7 @@ hr{border:none;border-top:1px solid var(--border);margin:36px 0}
 
     <div class="alert info">
       <span class="ai">ℹ️</span>
-      <div class="ab"><strong>West Europe vs North Europe:</strong> Για Septona ABEE — West Europe (Amsterdam) είναι η προτεινόμενη primary region για GR/BG operations λόγω GDPR compliance και χαμηλής latency. North Europe (Dublin) = DR (disaster recovery) region.</div>
+      <div class="ab"><strong>West Europe vs North Europe:</strong> Για Fabrikam — West Europe (Amsterdam) είναι η προτεινόμενη primary region για GR/BG operations λόγω GDPR compliance και χαμηλής latency. North Europe (Dublin) = DR (disaster recovery) region.</div>
     </div>
 
     <h3>Azure Service Categories — The Big Picture</h3>
@@ -349,7 +349,7 @@ hr{border:none;border-top:1px solid var(--border);margin:36px 0}
     <table class="tbl">
       <thead><tr><th>Model</th><th>Εσύ διαχειρίζεσαι</th><th>Azure διαχειρίζεται</th><th>Παράδειγμα</th></tr></thead>
       <tbody>
-        <tr><td>On-Premises</td><td>Τα πάντα (hardware, OS, runtime, app, data)</td><td>Τίποτα</td><td>Septona on-prem server</td></tr>
+        <tr><td>On-Premises</td><td>Τα πάντα (hardware, OS, runtime, app, data)</td><td>Τίποτα</td><td>Fabrikam on-prem server</td></tr>
         <tr><td>IaaS <br><span class="badge bc">Infrastructure as a Service</span></td><td>OS, runtime, middleware, app, data</td><td>Hardware, hypervisor, network, storage</td><td>Azure VM, Managed Disks</td></tr>
         <tr><td>PaaS <br><span class="badge bg">Platform as a Service</span></td><td>App, data (και μερικές settings)</td><td>OS patches, runtime, scaling, hardware</td><td>App Service, Azure SQL, ACI</td></tr>
         <tr><td>SaaS <br><span class="badge by">Software as a Service</span></td><td>Χρήση μόνο (configuration)</td><td>Τα πάντα</td><td>Microsoft 365, Salesforce</td></tr>
@@ -375,7 +375,7 @@ hr{border:none;border-top:1px solid var(--border);margin:36px 0}
     </ul>
 
     <div class="scenario">
-      <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Septona — VM vs App Service Decision</span></div>
+      <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Fabrikam — VM vs App Service Decision</span></div>
       <div class="sc-body">
         <p><strong>Κατάσταση:</strong> Το IT team πρέπει να αποφασίσει πού να τρέξει τρεις εφαρμογές:</p>
         <p>
@@ -615,14 +615,14 @@ hr{border:none;border-top:1px solid var(--border);margin:36px 0}
 <span class="cmd">Get-AzVM</span> <span class="param">-ResourceGroupName</span> <span class="str">"RG-Servers-GR"</span>
 
 <span class="cmt"># Start / Stop VM</span>
-<span class="cmd">Start-AzVM</span> <span class="param">-ResourceGroupName</span> <span class="str">"RG-Servers-GR"</span> <span class="param">-Name</span> <span class="str">"SRV-APP-GR-01"</span>
-<span class="cmd">Stop-AzVM</span>  <span class="param">-ResourceGroupName</span> <span class="str">"RG-Servers-GR"</span> <span class="param">-Name</span> <span class="str">"SRV-APP-GR-01"</span> <span class="param">-Force</span>
+<span class="cmd">Start-AzVM</span> <span class="param">-ResourceGroupName</span> <span class="str">"RG-Servers-GR"</span> <span class="param">-Name</span> <span class="str">"VM-APP-GR-01"</span>
+<span class="cmd">Stop-AzVM</span>  <span class="param">-ResourceGroupName</span> <span class="str">"RG-Servers-GR"</span> <span class="param">-Name</span> <span class="str">"VM-APP-GR-01"</span> <span class="param">-Force</span>
 
 <span class="cmt"># ─── STORAGE ───────────────────────────────────────────────────</span>
 <span class="cmt"># Δημιουργία Storage Account</span>
 <span class="cmd">New-AzStorageAccount</span> `
   <span class="param">-ResourceGroupName</span> <span class="str">"RG-Storage-GR"</span> `
-  <span class="param">-Name</span> <span class="str">"septonabackupgr"</span> `
+  <span class="param">-Name</span> <span class="str">"fabrikambackupgr"</span> `
   <span class="param">-Location</span> <span class="str">"westeurope"</span> `
   <span class="param">-SkuName</span> <span class="str">"Standard_GRS"</span> `
   <span class="param">-Kind</span> <span class="str">"StorageV2"</span>
@@ -630,7 +630,7 @@ hr{border:none;border-top:1px solid var(--border);margin:36px 0}
 <span class="cmt"># ─── TAGGING ───────────────────────────────────────────────────</span>
 <span class="cmt"># Add tags σε resource group</span>
 <span class="cmd">Set-AzResourceGroup</span> <span class="param">-Name</span> <span class="str">"RG-Servers-GR"</span> `
-  <span class="param">-Tag</span> @{Environment=<span class="str">"Production"</span>; CostCenter=<span class="str">"IT-GR"</span>; Owner=<span class="str">"vag@septona.gr"</span>}
+  <span class="param">-Tag</span> @{Environment=<span class="str">"Production"</span>; CostCenter=<span class="str">"IT-GR"</span>; Owner=<span class="str">"itadmin@fabrikam.example"</span>}
 
 <span class="cmt"># ─── ROLE ASSIGNMENTS ──────────────────────────────────────────</span>
 <span class="cmt"># Assign Contributor role σε user για specific RG</span>
@@ -656,9 +656,9 @@ hr{border:none;border-top:1px solid var(--border);margin:36px 0}
 <span class="cmd">Get-AzResourceGroup</span> | <span class="cmd">Where-Object</span> { <span class="var">$_</span>.Tags.Environment <span class="op">-eq</span> <span class="str">"Production"</span> }</code></pre>
 
     <div class="scenario">
-      <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Septona — M365/Azure Inventory Export με PowerShell</span></div>
+      <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Fabrikam — M365/Azure Inventory Export με PowerShell</span></div>
       <div class="sc-body">
-        <p><strong>Κατάσταση:</strong> Πρέπει να φτιάξεις inventory report: όλα τα Azure VMs, storage accounts και resource groups για EcoVadis compliance. Γνωστό αυτό από τη δουλειά σου!</p>
+        <p><strong>Κατάσταση:</strong> Πρέπει να φτιάξεις inventory report: όλα τα Azure VMs, storage accounts και resource groups για compliance audit.</p>
         <pre><code><span class="cmt"># Complete Azure Inventory Script</span>
 <span class="cmd">Connect-AzAccount</span>
 
@@ -677,7 +677,6 @@ hr{border:none;border-top:1px solid var(--border);margin:36px 0}
 <span class="cmt"># Export</span>
 <span class="var">$vms</span>     | <span class="cmd">Export-Csv</span> <span class="str">"azure-vms.csv"</span>     <span class="param">-NoTypeInformation</span>
 <span class="var">$storage</span> | <span class="cmd">Export-Csv</span> <span class="str">"azure-storage.csv"</span> <span class="param">-NoTypeInformation</span></code></pre>
-        <p>Αυτό είναι ακριβώς αυτό που έκανες για το Bulgarian tenant inventory project!</p>
       </div>
     </div>
   </section>
@@ -753,7 +752,7 @@ az vm list <span class="param">-o json</span> | python <span class="param">-m</s
 az vm list <span class="param">--query</span> <span class="str">"[].{Name:name, RG:resourceGroup, Location:location}"</span> <span class="param">-o table</span>
 
 <span class="cmt"># Single value extraction</span>
-az vm show <span class="param">--resource-group</span> RG-GR <span class="param">--name</span> SRV-APP-01 \
+az vm show <span class="param">--resource-group</span> RG-GR <span class="param">--name</span> VM-APP-01 \
   <span class="param">--query</span> <span class="str">"hardwareProfile.vmSize"</span> <span class="param">-o tsv</span>
 
 <span class="cmt"># Filter results</span>
@@ -786,14 +785,14 @@ az group delete \
 <pre><code><span class="cmt"># Create VM</span>
 az vm create \
   <span class="param">--resource-group</span> RG-Servers-GR \
-  <span class="param">--name</span> SRV-APP-GR-01 \
+  <span class="param">--name</span> VM-APP-GR-01 \
   <span class="param">--image</span> Win2022Datacenter \
   <span class="param">--size</span> Standard_D2s_v5 \
-  <span class="param">--admin-username</span> septonaadmin
+  <span class="param">--admin-username</span> fabrikamadmin
 
 <span class="cmt"># Start / Stop</span>
-az vm start <span class="param">-g</span> RG-Servers-GR <span class="param">-n</span> SRV-APP-GR-01
-az vm stop  <span class="param">-g</span> RG-Servers-GR <span class="param">-n</span> SRV-APP-GR-01</code></pre>
+az vm start <span class="param">-g</span> RG-Servers-GR <span class="param">-n</span> VM-APP-GR-01
+az vm stop  <span class="param">-g</span> RG-Servers-GR <span class="param">-n</span> VM-APP-GR-01</code></pre>
         </div>
       </div>
 
@@ -802,7 +801,7 @@ az vm stop  <span class="param">-g</span> RG-Servers-GR <span class="param">-n</
         <div class="cs-body">
 <pre><code><span class="cmt"># Create storage account</span>
 az storage account create \
-  <span class="param">--name</span> septonabackupgr \
+  <span class="param">--name</span> fabrikambackupgr \
   <span class="param">--resource-group</span> RG-Storage-GR \
   <span class="param">--location</span> westeurope \
   <span class="param">--sku</span> Standard_GRS \
@@ -820,9 +819,9 @@ az storage account list <span class="param">-o table</span></code></pre>
 az network vnet create \
   <span class="param">--name</span> VNet-Production-GR \
   <span class="param">--resource-group</span> RG-Network-GR \
-  <span class="param">--address-prefix</span> 10.10.0.0/16 \
+  <span class="param">--address-prefix</span> 172.20.0.0/16 \
   <span class="param">--subnet-name</span> Subnet-Servers \
-  <span class="param">--subnet-prefix</span> 10.10.1.0/24
+  <span class="param">--subnet-prefix</span> 172.20.1.0/24
 
 <span class="cmt"># List VNets</span>
 az network vnet list <span class="param">-o table</span></code></pre>
@@ -853,7 +852,7 @@ az network nsg rule create \
         <div class="cs-body">
 <pre><code><span class="cmt"># Assign role</span>
 az role assignment create \
-  <span class="param">--assignee</span> user@septona.gr \
+  <span class="param">--assignee</span> user@fabrikam.example \
   <span class="param">--role</span> "Contributor" \
   <span class="param">--scope</span> /subscriptions/SUB-ID/resourceGroups/RG-GR
 
@@ -947,7 +946,7 @@ az deployment group create \
       <div><div class="sn">Lesson 19 · Section 3.5</div><h2>Switch Between Subscriptions</h2></div>
     </div>
 
-    <p>Πολύ πρακτικό για scenarios με πολλαπλά subscriptions — όπως Septona GR και BG tenants. Συχνά εμφανίζεται σε exam questions.</p>
+    <p>Πολύ πρακτικό για scenarios με πολλαπλά subscriptions — όπως Fabrikam GR και BG tenants. Συχνά εμφανίζεται σε exam questions.</p>
 
     <h3>PowerShell — Manage Subscriptions</h3>
     <pre><code><span class="cmt"># List όλα τα subscriptions που έχεις access</span>
@@ -956,7 +955,7 @@ az deployment group create \
 <span class="cmt"># Switch σε specific subscription</span>
 <span class="cmd">Set-AzContext</span> <span class="param">-SubscriptionId</span> <span class="str">"subscription-guid"</span>
 <span class="cmt"># ή με όνομα</span>
-<span class="cmd">Set-AzContext</span> <span class="param">-SubscriptionName</span> <span class="str">"Septona-GR-Production"</span>
+<span class="cmd">Set-AzContext</span> <span class="param">-SubscriptionName</span> <span class="str">"Fabrikam-GR-Production"</span>
 
 <span class="cmt"># Verify τρέχον subscription</span>
 <span class="cmd">Get-AzContext</span>
@@ -974,19 +973,19 @@ az account show
 <span class="cmt"># Set default subscription</span>
 az account set <span class="param">--subscription</span> <span class="str">"subscription-guid-or-name"</span>
 <span class="cmt"># ή με όνομα</span>
-az account set <span class="param">--subscription</span> <span class="str">"Septona-BG-Production"</span>
+az account set <span class="param">--subscription</span> <span class="str">"Fabrikam-BG-Production"</span>
 
 <span class="cmt"># Run command σε specific subscription χωρίς να αλλάξεις default</span>
-az vm list <span class="param">--subscription</span> <span class="str">"Septona-BG-Production"</span> <span class="param">-o table</span></code></pre>
+az vm list <span class="param">--subscription</span> <span class="str">"Fabrikam-BG-Production"</span> <span class="param">-o table</span></code></pre>
 
     <div class="scenario">
       <div class="sc-hdr"><span class="sc-tag">Realistic Scenario</span><span class="sc-title">Multi-Tenant Operations — GR &amp; BG Subscriptions</span></div>
       <div class="sc-body">
-        <p><strong>Κατάσταση:</strong> Η Septona έχει δύο Azure subscriptions — ένα για GR operations και ένα για BG. Πρέπει να τρέξεις script που list-άρει VMs και από τα δύο.</p>
+        <p><strong>Κατάσταση:</strong> Η Fabrikam έχει δύο Azure subscriptions — ένα για GR operations και ένα για BG. Πρέπει να τρέξεις script που list-άρει VMs και από τα δύο.</p>
         <pre><code><span class="cmt"># Script που τρέχει σε multiple subscriptions</span>
 <span class="var">$subscriptions</span> = @(
-  @{Name=<span class="str">"Septona-GR"</span>; Id=<span class="str">"gr-subscription-id"</span>},
-  @{Name=<span class="str">"Septona-BG"</span>; Id=<span class="str">"bg-subscription-id"</span>}
+  @{Name=<span class="str">"Fabrikam-GR"</span>; Id=<span class="str">"gr-subscription-id"</span>},
+  @{Name=<span class="str">"Fabrikam-BG"</span>; Id=<span class="str">"bg-subscription-id"</span>}
 )
 
 <span class="var">$allVMs</span> = @()
@@ -999,7 +998,7 @@ az vm list <span class="param">--subscription</span> <span class="str">"Septona-
 
 <span class="var">$allVMs</span> | <span class="cmd">Export-Csv</span> <span class="str">"all-azure-vms.csv"</span> <span class="param">-NoTypeInformation</span>
 <span class="cmd">Write-Host</span> <span class="str">"Total VMs: $($allVMs.Count)"</span></code></pre>
-        <p>Αυτό είναι παρόμοιο με το Bulgarian tenant data export project που έκανες!</p>
+        
       </div>
     </div>
   </section>
