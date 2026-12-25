@@ -1,157 +1,96 @@
-"use client";
-
-import { motion } from "motion/react";
 import Link from "next/link";
-import { ArrowRight, Briefcase, GraduationCap } from "lucide-react";
+import { Section } from "@/components/section";
 import { mscCourses } from "@/lib/msc-courses";
+
+const duties = [
+  "Managed infrastructure operations across servers, virtualization, and networks.",
+  "Delivered reliability improvements through segmentation, standardization, and documentation.",
+  "Supported business-critical systems and ensured continuity of day-to-day IT operations.",
+];
+
+const certifications = [
+  { code: "AZ-900", name: "Azure Fundamentals" },
+  { code: "AZ-104", name: "Azure Administrator" },
+  { code: "DevOps track", name: "Azure DevOps Engineer Expert" },
+];
+
+function Entry({
+  when,
+  title,
+  children,
+}: {
+  when: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="border-t border-line py-8 grid sm:grid-cols-[9rem_1fr] lg:grid-cols-[14rem_1fr] gap-x-8 gap-y-2">
+      <p className="text-accent pt-1">{when}</p>
+      <div className="max-w-2xl leading-relaxed">
+        <h3 className="text-xl sm:text-2xl font-semibold text-bright">
+          {title}
+        </h3>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export function Experience() {
   return (
-    <section id="experience" className="scroll-mt-24">
-      <div className="grid md:grid-cols-2 gap-12">
-        {/* Experience */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <div className="flex items-center gap-3 mb-8">
-            <Briefcase className="w-6 h-6 text-yellow-500" />
-            <h2 className="text-2xl font-display font-bold text-white">
-              Experience
-            </h2>
-          </div>
+    <Section id="experience" title="Background">
+      <div className="border-b border-line">
+        <Entry when="Now" title="IT Operations / System Administration">
+          <ul className="mt-3 space-y-2 list-disc pl-5 marker:text-accent">
+            {duties.map((duty) => (
+              <li key={duty}>{duty}</li>
+            ))}
+          </ul>
+        </Entry>
 
-          <div className="relative pl-8 border-l border-white/10 space-y-10">
-            <div className="relative">
-              <div className="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-[#050505] border-2 border-yellow-500" />
-              <h3 className="text-xl font-bold text-gray-200">
-                IT Operations / System Administration
-              </h3>
-              <p className="text-yellow-500/80 font-mono text-sm mb-4 mt-1">
-                Current / Recent
-              </p>
-              <ul className="space-y-3 text-gray-400">
-                <li className="flex items-start gap-2">
-                  <span className="text-yellow-500/50 mt-1.5 text-xs">■</span>
-                  Managed infrastructure operations across servers,
-                  virtualization, and networks.
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-yellow-500/50 mt-1.5 text-xs">■</span>
-                  Delivered reliability improvements through segmentation,
-                  standardization, and documentation.
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-yellow-500/50 mt-1.5 text-xs">■</span>
-                  Supported business-critical systems and ensured continuity of
-                  day-to-day IT operations.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Education & Certs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-        >
-          <div className="flex items-center gap-3 mb-8">
-            <GraduationCap className="w-6 h-6 text-yellow-500" />
-            <h2 className="text-2xl font-display font-bold text-white">
-              Education & Certifications
-            </h2>
-          </div>
-
-          <div className="relative pl-8 border-l border-white/10 space-y-10">
-            <div className="relative">
-              <div className="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-[#050505] border-2 border-yellow-500" />
-              <h3 className="text-xl font-bold text-gray-200">
+        <Entry when="In progress" title="Master's degree (MSc)">
+          <p className="mt-2">
+            University of the Aegean, Information &amp; Communication Systems
+            Engineering
+          </p>
+          <p className="mt-5 text-soft">Study notes by course</p>
+          <ul className="mt-2 divide-y divide-line border-y border-line">
+            {mscCourses.map((course) => (
+              <li key={course.id}>
                 <Link
-                  href="/msc"
-                  className="hover:text-yellow-400 transition-colors"
+                  href={`/msc#${course.id}`}
+                  className="group flex items-baseline justify-between gap-4 py-3.5"
                 >
-                  Master&apos;s Degree (MSc)
+                  <span
+                    lang="el"
+                    className="font-medium text-bright group-hover:text-accent transition-colors"
+                  >
+                    {course.title}
+                  </span>
+                  <span className="shrink-0 text-sm text-soft">
+                    {course.materials.length} pages
+                  </span>
                 </Link>
-              </h3>
-              <p className="text-gray-400 mt-2">
-                University of the Aegean, Information &amp; Communication
-                Systems Engineering (In Progress)
-              </p>
-              <ul className="mt-4 space-y-2">
-                {mscCourses.map((course) => (
-                  <li key={course.id}>
-                    <Link
-                      href={`/msc#${course.id}`}
-                      className="group flex items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-gray-300 hover:border-yellow-500/50 hover:text-yellow-400 transition-colors"
-                    >
-                      <span lang="el">{course.title}</span>
-                      <ArrowRight className="w-4 h-4 shrink-0 text-yellow-500" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+              </li>
+            ))}
+          </ul>
+        </Entry>
 
-            <div className="relative">
-              <div className="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-[#050505] border-2 border-yellow-500" />
-              <h3 className="text-xl font-bold text-gray-200">
-                Computer Science
-              </h3>
-              <p className="text-gray-400 mt-2">
-                University studies in Computer Science (In Progress)
-              </p>
-            </div>
+        <Entry when="Completed" title="Computer Science">
+          <p className="mt-2">University degree</p>
+        </Entry>
 
-            <div className="relative">
-              <div className="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-[#050505] border-2 border-white/20" />
-              <h3 className="text-xl font-bold text-gray-200">
-                Certification Roadmap
-              </h3>
-              <div className="mt-4 space-y-4">
-                <div className="bg-white/5 border border-white/10 rounded-lg p-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono text-sm text-yellow-500">
-                      AZ-900
-                    </span>
-                    <span className="text-xs text-gray-500 uppercase tracking-wider">
-                      Planned
-                    </span>
-                  </div>
-                  <p className="text-gray-300 text-sm">Azure Fundamentals</p>
-                </div>
-                <div className="bg-white/5 border border-white/10 rounded-lg p-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono text-sm text-yellow-500">
-                      AZ-104
-                    </span>
-                    <span className="text-xs text-gray-500 uppercase tracking-wider">
-                      Planned
-                    </span>
-                  </div>
-                  <p className="text-gray-300 text-sm">Azure Administrator</p>
-                </div>
-                <div className="bg-white/5 border border-white/10 rounded-lg p-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono text-sm text-yellow-500">
-                      DevOps Track
-                    </span>
-                    <span className="text-xs text-gray-500 uppercase tracking-wider">
-                      Future
-                    </span>
-                  </div>
-                  <p className="text-gray-300 text-sm">
-                    Azure DevOps Engineer Expert
-                  </p>
-                </div>
+        <Entry when="Planned" title="Certifications">
+          <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
+            {certifications.map((cert) => (
+              <div key={cert.code} className="contents">
+                <dt className="text-bright">{cert.code}</dt>
+                <dd>{cert.name}</dd>
               </div>
-            </div>
-          </div>
-        </motion.div>
+            ))}
+          </dl>
+        </Entry>
       </div>
-    </section>
+    </Section>
   );
 }

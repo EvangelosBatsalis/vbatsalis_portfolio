@@ -1,1 +1,45 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-commissioner), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --color-ink: #0e1012;
+  --color-surface: #16191c;
+  --color-line: #2b3036;
+  --color-body: #b4bbc3;
+  --color-soft: #8b949e;
+  --color-bright: #f2f4f6;
+  --color-accent: #facc15;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Traffic moving along the one public path in the hero diagram. */
+.flow {
+  stroke-dasharray: 4 8;
+  animation: flow 1.2s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}

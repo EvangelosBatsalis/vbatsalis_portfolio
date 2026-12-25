@@ -1,9 +1,7 @@
 "use client";
 
-import { motion, AnimatePresence } from "motion/react";
-import { FolderHeart, ExternalLink, ChevronRight, Sparkles } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
+import { Section } from "@/components/section";
 
 const cheatsheets = [
   {
@@ -106,127 +104,88 @@ const cheatsheets = [
   }
 ];
 
+const drafts = [
+  "DMZ Done Right: Expose Only What You Must",
+  "Hyper-V Ops: What Actually Breaks in Production",
+  "Docker in Real Life: The 10 Things That Bite You",
+  "Monitoring: Alerts That Don't Make You Hate Your Phone",
+  "Branch Protection: How to Stop 'Oops' in Main",
+];
+
+const categories = [
+  "All",
+  ...Array.from(new Set(cheatsheets.map((sheet) => sheet.category))),
+];
+
 export function CheatsAndTuts() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeCategory, setActiveCategory] = useState("All");
-
-  const categories = ["All", ...Array.from(new Set(cheatsheets.map(sheet => sheet.category)))];
-
-  const filteredSheets = activeCategory === "All" 
-    ? cheatsheets 
-    : cheatsheets.filter(sheet => sheet.category === activeCategory);
+  const [active, setActive] = useState("All");
+  const visible = cheatsheets.filter(
+    (sheet) => active === "All" || sheet.category === active,
+  );
 
   return (
-    <section id="cheats-and-tuts" className="scroll-mt-24">
-      {/* The "Smart and Funny" Button */}
-      <motion.button
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full relative group overflow-hidden bg-gradient-to-br from-[#101010] to-[#0a0a0a] border border-white/10 rounded-2xl p-6 md:p-8 flex items-center justify-between shadow-xl cursor-pointer"
+    <Section
+      id="cheats-and-tuts"
+      title="Cheats & tuts, with love"
+      intro="Copy-paste magic, server survival guides, and 3 AM panic solutions. Some are in Greek."
+    >
+      <div
+        role="group"
+        aria-label="Filter guides by topic"
+        className="flex flex-wrap gap-2 mb-8"
       >
-        <div className="absolute inset-0 bg-yellow-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        
-        <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 relative z-10 w-full">
-          <div className="w-16 h-16 rounded-full bg-yellow-500/10 flex items-center justify-center border border-yellow-500/20 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(234,179,8,0.15)] flex-shrink-0">
-            <FolderHeart className="w-8 h-8 text-yellow-500" />
-          </div>
-          
-          <div className="text-center sm:text-left flex-1">
-            <h2 className="text-2xl sm:text-3xl font-display font-bold text-white mb-2 flex items-center justify-center sm:justify-start gap-2">
-              Cheats & Tuts With Love <Sparkles className="w-5 h-5 text-yellow-400" />
-            </h2>
-            <p className="text-gray-400 text-sm sm:text-base max-w-xl">
-              Tap here to unlock my secret vault of copy-paste magic, server survival guides, and 3 AM panic solutions.
-            </p>
-          </div>
-          
-          <div className={`w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white transition-transform duration-500 ${isOpen ? 'rotate-90 bg-white/10' : 'group-hover:bg-white/5'}`}>
-            <ChevronRight className="w-5 h-5" />
-          </div>
-        </div>
-      </motion.button>
-
-      {/* The Beautiful Scrollable Area */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: "easeInOut" }}
-            className="overflow-hidden"
+        {categories.map((category) => (
+          <button
+            key={category}
+            type="button"
+            aria-pressed={active === category}
+            onClick={() => setActive(category)}
+            className={`px-4 py-2 rounded text-sm border cursor-pointer transition-colors ${
+              active === category
+                ? "bg-accent border-accent text-ink font-semibold"
+                : "border-line hover:border-soft hover:text-bright"
+            }`}
           >
-            <div className="pt-8 pb-4">
-              {/* Category Filter Pills */}
-              <motion.div 
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="flex flex-wrap items-center gap-3 mb-8"
-              >
-                {categories.map((category) => (
-                  <button
-                    key={category}
-                    onClick={() => setActiveCategory(category)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-300 ${
-                      activeCategory === category
-                        ? "bg-yellow-500 text-black shadow-[0_0_15px_rgba(234,179,8,0.3)] font-bold"
-                        : "bg-[#111] text-gray-400 hover:bg-[#1a1a1a] hover:text-yellow-500 border border-white/5"
-                    }`}
-                  >
-                    {category}
-                  </button>
-                ))}
-              </motion.div>
+            {category}
+          </button>
+        ))}
+      </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-6 w-full">
-                <AnimatePresence mode="popLayout">
-                  {filteredSheets.map((sheet, idx) => (
-                    <motion.div
-                      key={sheet.title}
-                      layout
-                      initial={{ opacity: 0, scale: 0.9, filter: "blur(4px)" }}
-                      animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                      exit={{ opacity: 0, scale: 0.9, filter: "blur(4px)" }}
-                      transition={{ duration: 0.3, delay: idx * 0.05 }}
-                      className="w-full h-full"
-                    >
-                      <Link href={sheet.link} target="_blank" rel="noopener noreferrer" className="block h-full cursor-pointer">
-                        <div className="h-full flex flex-col justify-between p-6 bg-[#0a0a0a] border border-white/5 rounded-2xl hover:border-yellow-500/50 hover:bg-white/[0.02] transition-colors relative overflow-hidden group">
-                          <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-[-10px] group-hover:translate-y-0 text-yellow-500/50">
-                            <ExternalLink className="w-5 h-5" />
-                          </div>
-                          
-                          <div className="relative z-10">
-                            <span className="text-[10px] font-mono text-yellow-500/80 uppercase tracking-wider bg-yellow-500/10 px-2 py-0.5 rounded-full mb-4 inline-block border border-yellow-500/20">
-                              {sheet.category}
-                            </span>
-                            
-                            <h3 className="text-xl font-medium text-gray-200 group-hover:text-yellow-400 transition-colors mb-2 leading-tight">
-                              {sheet.title}
-                            </h3>
-                            
-                            <p className="text-sm text-gray-400 leading-relaxed mt-3">
-                              {sheet.description}
-                            </p>
-                          </div>
+      <ul className="grid md:grid-cols-2 gap-x-14 border-b border-line">
+        {visible.map((sheet) => (
+          <li key={sheet.link} className="border-t border-line">
+            <a
+              href={sheet.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block h-full py-5"
+            >
+              <span className="flex items-baseline justify-between gap-4">
+                <span className="text-lg font-semibold text-bright group-hover:text-accent transition-colors">
+                  {sheet.title}
+                </span>
+                <span className="shrink-0 text-sm text-soft">
+                  {sheet.category}
+                </span>
+              </span>
+              <span className="mt-1.5 block leading-relaxed">
+                {sheet.description}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
 
-                          <div className="mt-8 pt-4 border-t border-white/5 group-hover:border-yellow-500/20 transition-colors">
-                            <span className="text-[11px] text-gray-500 font-mono tracking-widest uppercase">
-                              ADDED: {sheet.date}
-                            </span>
-                          </div>
-                        </div>
-                      </Link>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </section>
+      <div id="blog" className="mt-14 max-w-2xl">
+        <h3 className="text-lg font-semibold text-bright">
+          Articles I&apos;m still writing
+        </h3>
+        <ul className="mt-3 space-y-1.5 text-soft">
+          {drafts.map((title) => (
+            <li key={title}>{title}</li>
+          ))}
+        </ul>
+      </div>
+    </Section>
   );
 }

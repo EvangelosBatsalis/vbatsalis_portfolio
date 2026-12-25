@@ -1,9 +1,6 @@
-"use client";
+import { Section } from "@/components/section";
 
-import { motion } from "motion/react";
-import { FolderGit2, ArrowUpRight } from "lucide-react";
-
-const projects = [
+const infrastructure = [
   {
     title: "Segmented Network & DMZ Design (Production)",
     summary:
@@ -64,6 +61,9 @@ const projects = [
     outcomes: "Better visibility, earlier detection, fewer surprises.",
     highlights: ["Actionable alerts", "Service health views"],
   },
+];
+
+const concepts = [
   {
     title: "Devitory (Blog + CMS concept)",
     summary:
@@ -87,84 +87,55 @@ const projects = [
   },
 ];
 
-export function Projects() {
+type Project = (typeof infrastructure)[number];
+
+function ProjectList({
+  heading,
+  projects,
+}: {
+  heading: string;
+  projects: Project[];
+}) {
   return (
-    <section id="projects" className="scroll-mt-24">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="mb-12"
-      >
-        <h2 className="text-3xl font-display font-bold text-white mb-4">
-          Selected Projects
-        </h2>
-        <div className="w-12 h-1 bg-yellow-500 rounded-full" />
-      </motion.div>
-
-      <div className="grid md:grid-cols-2 gap-6">
-        {projects.map((project, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: idx * 0.1 }}
-            className="group bg-[#0a0a0a] border border-white/5 rounded-2xl p-8 hover:border-yellow-500/50 transition-all duration-300 flex flex-col h-full relative overflow-hidden"
+    <div>
+      <h3 className="text-lg text-soft">{heading}</h3>
+      <div className="mt-4 border-b border-line">
+        {projects.map((project) => (
+          <article
+            key={project.title}
+            className="border-t border-line py-8 grid lg:grid-cols-[1fr_1.4fr] gap-x-14 gap-y-4"
           >
-            {/* Subtle gradient background on hover */}
-            <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-            <div className="relative z-10 flex flex-col h-full">
-              <div className="flex items-start justify-between mb-4">
-                <FolderGit2 className="w-8 h-8 text-yellow-500" />
-                <ArrowUpRight className="w-5 h-5 text-gray-600 group-hover:text-yellow-500 transition-colors" />
-              </div>
-
-              <h3 className="text-xl font-bold text-gray-100 mb-3 group-hover:text-yellow-400 transition-colors">
+            <div>
+              <h4 className="text-xl sm:text-2xl font-semibold leading-snug text-bright">
                 {project.title}
-              </h3>
-
-              <p className="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">
-                {project.summary}
+              </h4>
+              <p className="mt-3 font-mono text-sm leading-relaxed text-soft">
+                {project.tech.join(", ")}
               </p>
-
-              <div className="space-y-4">
-                <div>
-                  <h4 className="text-xs font-mono text-gray-500 uppercase tracking-wider mb-2">
-                    Outcomes
-                  </h4>
-                  <p className="text-sm text-gray-300">{project.outcomes}</p>
-                </div>
-
-                <div>
-                  <h4 className="text-xs font-mono text-gray-500 uppercase tracking-wider mb-2">
-                    Highlights
-                  </h4>
-                  <ul className="text-sm text-gray-300 space-y-1">
-                    {project.highlights.map((hl, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-yellow-500/50 mt-1">-</span> {hl}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-white/5 flex flex-wrap gap-2">
-                {project.tech.map((t, i) => (
-                  <span
-                    key={i}
-                    className="px-2.5 py-1 bg-white/5 text-gray-300 text-xs font-mono rounded-md border border-white/5"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
             </div>
-          </motion.div>
+            <div className="leading-relaxed">
+              <p>{project.summary}</p>
+              <p className="mt-3 text-bright">{project.outcomes}</p>
+              <ul className="mt-4 space-y-1.5 text-sm list-disc pl-5 marker:text-accent">
+                {project.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
         ))}
       </div>
-    </section>
+    </div>
+  );
+}
+
+export function Projects() {
+  return (
+    <Section id="projects" title="Selected work">
+      <div className="space-y-16">
+        <ProjectList heading="Infrastructure" projects={infrastructure} />
+        <ProjectList heading="Product concepts" projects={concepts} />
+      </div>
+    </Section>
   );
 }
